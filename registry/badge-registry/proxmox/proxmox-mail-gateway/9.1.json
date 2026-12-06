@@ -1,0 +1,18 @@
+{
+  "spec_version": "2",
+  "vendor": "proxmox",
+  "application": "proxmox-mail-gateway",
+  "version": "9.1",
+  "badge_types": [
+    "free-ldap-support",
+    "free-oidc-support"
+  ],
+  "status": "pending",
+  "submission": "community",
+  "evidence_urls": [
+    "https://pmg.proxmox.com/pmg-docs/chapter-pmgconfig.html",
+    "https://pmg.proxmox.com/wiki/Roadmap"
+  ],
+  "notes": "Community submission. LDAP claim limited to end-user spam quarantine authentication; OIDC for management access. Review scope before signing. Free-tier entitlement and functional verification on an unsubscribed installation remain pending. No public authentication endpoint asserted.",
+  "digital_signature": ""
+}

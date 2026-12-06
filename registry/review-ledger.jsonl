@@ -1,1 +1,2 @@
 {"ts":"2026-12-04T19:20:47Z","action":"certified","slugs":["acme-cloud/cloud-sso/1.0.0"],"reviewed_by":"cazacubogdan","pr":null,"head_sha":null,"note":"bootstrap: documentation example badge, signed at the v2 relaunch"}
+{"ts":"2026-12-06T19:15:34Z","action":"certified","slugs":["proxmox/proxmox-ve/9.3"],"reviewed_by":"cazacubogdan","pr":12,"head_sha":"53626f6e7c41873e6d5893edc8765d2eb90a93ffcb45dedb2ddaf685f94c87b2","note":"signing run https://github.com/openauthcert/OpenAuthCert/actions/runs/47690273927"}

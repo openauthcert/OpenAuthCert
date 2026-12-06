@@ -11,6 +11,11 @@
       "id": "proxmox",
       "name": "Proxmox Server Solutions GmbH",
       "website": "https://www.proxmox.com"
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak Project",
+      "website": "https://www.keycloak.org"
     }
   ]
 }

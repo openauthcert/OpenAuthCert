@@ -1,0 +1,27 @@
+{
+  "spec_version": "2",
+  "vendor": "keycloak",
+  "application": "keycloak",
+  "version": "26.8.2",
+  "badge_types": [
+    "free-sso-idp",
+    "free-ldap-support",
+    "free-oidc-support",
+    "free-saml-support",
+    "multi-idp-ready"
+  ],
+  "status": "certified",
+  "submission": "community",
+  "evidence_urls": [
+    "https://www.keycloak.org/downloads",
+    "https://www.keycloak.org/2026/11/keycloak-2682-released",
+    "https://www.keycloak.org/docs/latest/server_admin/",
+    "https://github.com/keycloak/keycloak/blob/26.8.2/docs/documentation/server_admin/topics/overview/features.adoc",
+    "https://github.com/keycloak/keycloak/blob/26.8.2/LICENSE.txt",
+    "https://www.keycloak.org/securing-apps/oidc-layers"
+  ],
+  "notes": "Community submission for upstream self-hosted Keycloak, not Red Hat commercial distributions. Documentation supports SSO IdP, LDAP/AD federation, external OIDC and SAML identity brokering, and multiple configured IdPs. Functional verification and version-pinned license review pending. No authorized public realm or broker SP metadata endpoint has been established; live checks omitted rather than using unrelated third-party endpoints.",
+  "digital_signature": "/VYDx82r1MzZNljlL/EE4/PpUoxti3ccBiBGXBx7EAQ4zmsfFjWnzIN8TpejjL6GMUAAl2D8/ZVrA7LGe+3aBg==",
+  "issued_at": "2026-12-06T19:24:06Z",
+  "expires_at": "2027-12-06T19:24:06Z"
+}

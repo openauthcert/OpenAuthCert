@@ -66,6 +66,14 @@ approval in the thread and move to signing.
 
 ## Getting the exact head SHA
 
+**You usually don't need to.** Leave `head_sha` empty when dispatching
+`sign-badge`: the run's first job captures the PR head itself and displays —
+in the run summary — the PR title, the pinned SHA and the full file list.
+Approving the `OpenAuthCert-signing` environment on the second job signs
+exactly that displayed content; a push to the application in between still
+hits the stale-review refusal. Fill `head_sha` only for strict mode (it is
+then checked against the live head before anything runs).
+
 You sign a *commit*, not a PR: the dispatch takes the full head commit SHA you
 reviewed, and the run refuses anything else. This repository uses SHA-256 object
 names, so the SHA is **64 lowercase hex characters** — not the 40 of SHA-1, and

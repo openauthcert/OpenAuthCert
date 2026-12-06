@@ -1,0 +1,20 @@
+{
+  "spec_version": "2",
+  "vendor": "proxmox",
+  "application": "proxmox-datacenter-manager",
+  "version": "1.2",
+  "badge_types": [
+    "free-ldap-support",
+    "free-oidc-support"
+  ],
+  "status": "certified",
+  "submission": "community",
+  "evidence_urls": [
+    "https://pdm.proxmox.com/docs/access-control.html",
+    "https://pdm.proxmox.com/docs/roadmap.html"
+  ],
+  "notes": "Community submission. LDAP and OIDC relying-party realms documented. Free-tier entitlement and functional verification on an unsubscribed installation remain pending. No public authentication endpoint asserted.",
+  "digital_signature": "X7ahDyDt4FOtGV/fOmVqx57cSPaqYzM5Kr0BJiTtNGU0gI1Bc7Nqs7pLboMvR9e3EXNwlxyqco0fM+TTHx6MBw==",
+  "issued_at": "2026-12-06T19:23:53Z",
+  "expires_at": "2027-12-06T19:23:53Z"
+}

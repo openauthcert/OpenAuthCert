@@ -1,10 +1,12 @@
 name: sign-badge
 
 # Maintainer-only certification signing, entirely inside GitHub Actions.
-# After reviewing an application PR, a maintainer runs this workflow with the
-# PR number AND the exact head SHA they reviewed. The workflow:
-#   - signs that SHA and nothing else (a push after review is refused — no
-#     time-of-check/time-of-use gap);
+# After reviewing an application PR, a maintainer runs this workflow with just
+# the PR number: the resolve job captures the PR head, displays exactly what
+# will be signed, and the environment approval on the sign job confirms THAT
+# content. Supplying head_sha is optional strict mode. The workflow:
+#   - signs the captured SHA and nothing else (a push after capture is
+#     refused — no time-of-check/time-of-use gap);
 #   - takes ONLY newly ADDED badge files under registry/badge-registry/
 #     (applications may never modify existing badges);
 #   - validates every path against the canonical layout and refuses symlinks;
@@ -19,8 +21,9 @@ on:
         description: 'Application PR number to certify'
         required: true
       head_sha:
-        description: 'Exact PR head commit SHA that was reviewed (40 or 64 lowercase hex chars)'
-        required: true
+        description: 'Optional strict mode: the exact reviewed head SHA (40/64 hex). Leave empty to capture the PR head automatically — the resolve job then displays exactly what will be signed, and approving the signing environment confirms THAT content.'
+        required: false
+        default: ''
       ttl_months:
         description: 'Validity window in months (default 12)'
         required: false
@@ -42,7 +45,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Ungated: capture the PR head and SHOW what signing would cover. The
+  # environment approval on the sign job below is the maintainer's explicit
+  # confirmation of exactly this displayed content — the sign job uses the
+  # CAPTURED SHA, never a re-resolved one, so a push after this point still
+  # hits the stale-review refusal.
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      head_sha: ${{ steps.pin.outputs.sha }}
+    steps:
+      - name: Capture and display the content to be signed
+        id: pin
+        env:
+          PR_NUMBER: ${{ github.event.inputs.pr_number }}
+          INPUT_SHA: ${{ github.event.inputs.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! printf '%s' "$PR_NUMBER" | grep -Eq '^[0-9]+$'; then
+            echo "::error::pr_number must be numeric"; exit 1
+          fi
+          CURRENT=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" --jq .head.sha)
+          TITLE=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" --jq .title)
+          if [ -n "$INPUT_SHA" ]; then
+            if ! printf '%s' "$INPUT_SHA" | grep -Eq '^([0-9a-f]{40}|[0-9a-f]{64})$'; then
+              echo "::error::head_sha must be the full 40- or 64-character lowercase commit SHA you reviewed"; exit 1
+            fi
+            if [ "$INPUT_SHA" != "$CURRENT" ]; then
+              echo "::error::PR #$PR_NUMBER head is $CURRENT, not the supplied $INPUT_SHA — re-review before signing. Get the current head with: gh api repos/${{ github.repository }}/pulls/$PR_NUMBER --jq .head.sha"; exit 1
+            fi
+          fi
+          FILES=$(gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER/files?per_page=100" --jq '.[].filename')
+          {
+            echo "## About to sign"
+            echo
+            echo "**PR #$PR_NUMBER** — $TITLE"
+            echo
+            echo "Head SHA (pinned for the signing job): \`$CURRENT\`"
+            echo
+            echo "Files in the application:"
+            echo '```'
+            echo "$FILES"
+            echo '```'
+            echo
+            echo "Approving the OpenAuthCert-signing environment on the next job signs EXACTLY this."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "sha=$CURRENT" >> "$GITHUB_OUTPUT"
+
   sign:
+    needs: resolve
     runs-on: ubuntu-latest
     # The signing key lives in this environment; required reviewers there make
     # every signing run wait for an explicit human approval.
@@ -63,7 +114,10 @@ jobs:
       - name: Certify, sign, and open an auto-merging PR
         env:
           PR_NUMBER: ${{ github.event.inputs.pr_number }}
-          HEAD_SHA: ${{ github.event.inputs.head_sha }}
+          # Always the SHA the resolve job captured and displayed — never a
+          # re-resolved head. A push after the display hits the stale-review
+          # refusal below.
+          HEAD_SHA: ${{ needs.resolve.outputs.head_sha }}
           TTL_MONTHS: ${{ github.event.inputs.ttl_months }}
           SKIP_DOMAIN_CHECK: ${{ github.event.inputs.skip_domain_check }}
           OAC_PRIVATE_KEY_B64: ${{ secrets.OAC_PRIVATE_KEY_B64 }}

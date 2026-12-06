@@ -46,8 +46,13 @@ be cleaned up). If such a PR appears, close it.
 ## Reviewing an application
 
 Work through the [review criteria](/docs/review-criteria) on the application PR:
-the free-tier boundary, the evidence bar, and — for review-verified claims —
-written notes on what was actually looked at. Also confirm:
+the free-tier boundary, the [certification boundary](/docs/spec#certification-boundary)
+(per-claim `implementations` declarations verified against the evidence — native
+or bundled only, correct protocol role, nothing supplied by a separately
+installed extension), the evidence bar, and — for review-verified claims —
+written notes on what was actually looked at. The eligibility verdict per claim
+is binary — *eligible* or *not eligible*; anything still unverified stays in
+review and never reaches dispatch. Also confirm:
 
 - the PR touches nothing outside the application surface (new badge files plus,
   for a new vendor, an additive `vendors.json` entry) — the signing workflow
@@ -93,7 +98,7 @@ Actions → **sign-badge** → *Run workflow*, with:
 | Input | Value |
 |---|---|
 | `pr_number` | The application PR number. |
-| `head_sha` | The full 64-character lowercase head SHA you reviewed. |
+| `head_sha` | Normally **empty** (the resolve job captures the head and displays it for your approval); fill it only for strict mode — the full 64-character lowercase head SHA you reviewed. |
 | `ttl_months` | Validity window; leave the default `12` unless policy says otherwise. |
 | `skip_domain_check` | Leave `false`. Set `true` only for documented edge cases — e.g. a vendor with no website of its own — and write the reason on the application PR; the run logs a warning either way. Community submissions need no skip: the challenge is not required of them in the first place. |
 
@@ -103,9 +108,14 @@ The run then:
 2. pins the PR head to your `head_sha` and stops if the branch has moved;
 3. accepts only newly *added* `pending` badge files at canonical paths (never
    modifications, never symlinks);
-4. re-runs the domain challenge at signing time (the PR's own green check is
+4. runs the **eligibility gate**: every foundational claim must carry its
+   `implementations` entry (eligible models only) with evidence, and
+   `multi-idp-ready` must rest on two distinct foundational claims — an
+   application that skipped the eligibility assessment stops here, before
+   anything is signed;
+5. re-runs the domain challenge at signing time (the PR's own green check is
    advisory);
-5. verifies the signing key matches the committed public key, signs, appends the
+6. verifies the signing key matches the committed public key, signs, appends the
    [review ledger](/docs/governance#the-review-ledger) entry and opens the
    certification PR.
 

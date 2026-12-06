@@ -25,7 +25,7 @@ image both name the certified capabilities.
 | `free-saml-support` | <img src="/badges/samples/free-saml-support.svg" alt="Sample SAML badge"> | SAML 2.0 (SP) in the free tier | **Nightly probe** of the vendor's own SP metadata (it must contain an `SPSSODescriptor`), when declared in `checks`; otherwise human review at issuance and renewal |
 | `free-sso-idp` | <img src="/badges/samples/free-sso-idp.svg" alt="Sample SSO IdP badge"> | Acts as an SSO identity provider (OIDC OP / SAML IdP) in the free tier | Nightly probe when a discovery endpoint is declared; otherwise human review at issuance and renewal |
 | `free-ldap-support` | <img src="/badges/samples/free-ldap-support.svg" alt="Sample LDAP badge"> | LDAP directory binding (the optional reachability check is a TCP connect to the declared host:port — 389 or 636; no TLS handshake is exercised) in the free tier | **Human review** at issuance and renewal — by policy. An optional `ldap` check monitors reachability, but no network probe can prove *free-ness* of a directory bind, so this claim never rides on the probe alone. |
-| `multi-idp-ready` | <img src="/badges/samples/multi-idp-ready.svg" alt="Sample multi-IdP badge"> | Two or more of the protocol capabilities above in the free tier (multi-protocol support — it does not certify simultaneous multi-IdP configuration) | The combined evidence; renewal is review-verified (composite claim) |
+| `multi-idp-ready` | <img src="/badges/samples/multi-idp-ready.svg" alt="Sample multi-IdP badge"> | Two or more **distinct** protocol capabilities above, each independently eligible in the free tier (multiple configurations of the same protocol count once; the badge does not certify simultaneous multi-provider configuration) | The combined evidence; renewal is review-verified (composite claim). The two-distinct-claims rule is machine-checked at validation and issuance. |
 
 The samples above show the certified state for a placeholder `vendor/app`; a real
 badge carries the actual slug, combines all certified capabilities on one image,
@@ -56,6 +56,53 @@ how much machine-checking stands behind it. A badge whose `submission` field is
 `community` additionally carries a **community-submitted** label: the claims were
 reviewed from public evidence, but the vendor itself has not confirmed the entry.
 
+## Certification boundary
+
+A certification describes **the identified product, edition and version** — never
+an arbitrarily extended deployment. A capability counts only when the evaluated
+free distribution itself provides it. This is normative:
+
+| How the capability is provided | Eligible |
+|---|---|
+| Native functionality in the free edition | **Yes** (`model: "native"`) |
+| First-party module bundled with the standard free distribution | **Yes** (`model: "bundled"`) |
+| Bundled module requiring administrative activation | **Yes** (`"bundled"`, `activation_required: true`) |
+| Standard runtime or operating-system dependency | Doesn't disqualify |
+| Separately installed first-party extension | No |
+| Separately installed third-party extension | No |
+| Community-maintained plugin distributed independently | No |
+| External authentication gateway supplying the missing functionality | No |
+| Paid module, commercial subscription, or entitlement | No |
+| Time-limited trial functionality | No |
+
+Two distinctions that decide edge cases:
+
+- **Activation is not installation.** Enabling or configuring a module that
+  already ships inside the standard free distribution keeps it eligible.
+  Downloading or installing anything separately — even the same vendor's
+  official extension — does not.
+- **A counterpart is not an implementation.** A product certified as an OIDC
+  relying party naturally needs *some* external IdP to authenticate against;
+  an LDAP client needs a directory to bind to. That required counterpart is
+  fine. What is **not** fine is an external component (gateway, proxy,
+  plugin) supplying the protocol implementation the product itself lacks.
+
+Each claim must also match the **protocol role** the badge type certifies
+(see the table above): `free-oidc-support` is the RP role, not "works with
+OIDC somehow"; `free-sso-idp` is the provider role (OIDC OP / SAML IdP);
+`free-saml-support` is the SP role; `free-ldap-support` is directory *binding*,
+not shipping an LDAP server.
+
+The boundary is machine-enforced through the `implementations` field: its
+`model` enum contains **only** the eligible values, so a claim resting on a
+separate extension, community plugin, external gateway, paid module or trial
+cannot even be expressed in a valid badge. Every badge issued on or after
+**2026-12-07** must declare an `implementations` entry for each foundational
+claim; badges signed earlier are grandfathered until their next review.
+Independently distributed extensions are not certifiable under their host
+product's identity — certifying extensions as their own subjects is a possible
+future spec, not part of v2.
+
 ## Fields
 
 | Field | Required | Meaning |
@@ -73,6 +120,7 @@ reviewed from public evidence, but the vendor itself has not confirmed the entry
 | `revoked_at` | when revoked | Required if and only if `status` is `revoked`. |
 | `evidence_urls` | — | Public evidence supporting the claim. |
 | `checks` | — | Live endpoints for the [nightly probe](/docs/governance#staying-certified): `oidc_discovery`, `saml_metadata`, `ldap` (`host[:port]`), `docs`. Omit for products without publicly probeable endpoints. |
+| `implementations` | issued ≥ 2026-12-07 | Per-claim implementation model ([certification boundary](#certification-boundary)): maps each foundational claim in `badge_types` to `{ "model": "native" \| "bundled", "activation_required"?: bool }`. Never has an entry for the composite `multi-idp-ready`. Signed like every field. |
 | `notes` | — | Reviewer or lifecycle notes. |
 | `digital_signature` | ✔ | Base64 Ed25519 signature over the canonical payload. Empty (`""`) is allowed only while `pending`/`denied`; the Initiative sets it at signing. |
 

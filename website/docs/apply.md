@@ -21,27 +21,7 @@ Search the [registry](/registry) and the [vendor directory](https://github.com/o
 
 Vendor registration identifies the organization; domain verification establishes that the GitHub applicant represents it. Neither proves that a product offers free authentication. All four routes require the same evidence review and Initiative signature.
 
-For a new vendor, choose a unique, stable lowercase ID, preferably a recognizable organization slug. Vendor and application IDs must match `^[a-z0-9][a-z0-9._-]*---
-title: Apply for certification
-description: How to apply for an OpenAuthCert badge — criteria, evidence, review, signing, and how to keep your certification current.
----
-
-# Apply for an OpenAuthCert badge
-
-Certification is free. The whole process happens in the open, through the public
-repository, so other vendors and deployers can learn from every review.
-
-. Reuse the existing vendor ID for every product and version; do not create a second entry or change existing entries. Release identifiers match `^[A-Za-z0-9][A-Za-z0-9._-]*---
-title: Apply for certification
-description: How to apply for an OpenAuthCert badge — criteria, evidence, review, signing, and how to keep your certification current.
----
-
-# Apply for an OpenAuthCert badge
-
-Certification is free. The whole process happens in the open, through the public
-repository, so other vendors and deployers can learn from every review.
-
-.
+For a new vendor, choose a unique, stable lowercase ID, preferably a recognizable organization slug. Vendor and application IDs must match `^[a-z0-9][a-z0-9._-]*$`. Reuse the existing vendor ID for every product and version; do not create a second entry or change existing entries. Release identifiers match `^[A-Za-z0-9][A-Za-z0-9._-]*$`.
 
 ## 1. Confirm you meet the criteria
 

@@ -1,0 +1,17 @@
+{
+  "spec_version": "2",
+  "vendor": "proxmox",
+  "application": "proxmox-backup-server",
+  "version": "4.2",
+  "badge_types": [
+    "free-ldap-support",
+    "free-oidc-support"
+  ],
+  "status": "pending",
+  "submission": "community",
+  "evidence_urls": [
+    "https://pbs.proxmox.com/docs/user-management.html"
+  ],
+  "notes": "Community submission. LDAP and OIDC relying-party realms documented. Free-tier entitlement and functional verification on an unsubscribed installation remain pending. No public authentication endpoint asserted.",
+  "digital_signature": ""
+}

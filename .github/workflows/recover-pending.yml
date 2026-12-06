@@ -34,6 +34,13 @@ permissions:
   contents: write
   pull-requests: write
 
+# One signing at a time: parallel approvals otherwise race each other's
+# ledger/vendor appends (certify-sync heals stragglers, the queue prevents
+# most of them).
+concurrency:
+  group: certify-publish
+  cancel-in-progress: false
+
 jobs:
   recover:
     runs-on: ubuntu-latest

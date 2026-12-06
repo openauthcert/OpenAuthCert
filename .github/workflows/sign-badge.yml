@@ -76,6 +76,14 @@ jobs:
           if [ -z "$OAC_PRIVATE_KEY_B64" ]; then
             echo "::error::OAC_PRIVATE_KEY_B64 secret is not configured"; exit 1
           fi
+          # SAFE shape diagnostic: lengths and character classes only — the
+          # content itself is never printed. Pinpoints a mangled secret in
+          # one run instead of a guessing loop.
+          KLEN=${#OAC_PRIVATE_KEY_B64}
+          B64C=$(printf '%s' "$OAC_PRIVATE_KEY_B64" | tr -cd 'A-Za-z0-9+/=' | wc -c)
+          WSC=$(printf '%s' "$OAC_PRIVATE_KEY_B64" | tr -cd ' \t\r\n' | wc -c)
+          OTHER=$((KLEN - B64C - WSC))
+          echo "key shape: length=$KLEN base64chars=$B64C whitespace=$WSC other=$OTHER (a raw seed is exactly 44/44/0/0)"
           if [ "$BOT_TOKEN_SET" != "true" ]; then
             echo "::error::OAC_BOT_TOKEN is not configured — a PR opened with github.token never gets CI, so required checks would never report and the certify PR could not merge"; exit 1
           fi

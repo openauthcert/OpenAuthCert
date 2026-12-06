@@ -10,6 +10,36 @@ export const BADGE_TYPES = [
 
 export type BadgeType = (typeof BADGE_TYPES)[number];
 
+/**
+ * The foundational protocol capabilities — everything except the composite
+ * `multi-idp-ready`, which is derived from at least two of these.
+ */
+export const FOUNDATIONAL_BADGE_TYPES = [
+  "free-sso-idp",
+  "free-ldap-support",
+  "free-oidc-support",
+  "free-saml-support",
+] as const;
+
+export type FoundationalBadgeType = (typeof FOUNDATIONAL_BADGE_TYPES)[number];
+
+/**
+ * Boundary-eligible implementation models. There is deliberately no value for
+ * separately installed extensions, community plugins, external gateways, paid
+ * modules or trials: those are outside the certification boundary, so a badge
+ * carrying one can never validate.
+ */
+export const IMPLEMENTATION_MODELS = ["native", "bundled"] as const;
+
+export type ImplementationModel = (typeof IMPLEMENTATION_MODELS)[number];
+
+/** How the evaluated product provides one claimed capability. */
+export interface ClaimImplementation {
+  model: ImplementationModel;
+  /** Administrative activation needed (never counts as installation). */
+  activation_required?: boolean;
+}
+
 export const BADGE_STATUSES = [
   "certified",
   "pending",
@@ -55,6 +85,11 @@ export interface Badge {
   revoked_at?: string;
   evidence_urls?: string[];
   checks?: BadgeChecks;
+  /**
+   * Per-claim implementation model (certification boundary). Required on
+   * badges issued on/after 2026-12-07; see eligibility.ts.
+   */
+  implementations?: Partial<Record<FoundationalBadgeType, ClaimImplementation>>;
   notes?: string;
   digital_signature: string;
 }

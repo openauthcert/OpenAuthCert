@@ -24,6 +24,63 @@ A claimed capability counts as **free** when all of these hold:
   badge expires in 12 months, and the probe + revocation process exist
   precisely for tiers that later regress.
 
+## The certification boundary
+
+The capability must belong to **the evaluated product distribution itself** —
+see the normative [eligibility table](/docs/spec#certification-boundary).
+In review terms:
+
+- **Native or bundled: eligible.** Implemented in the product, or shipped as a
+  first-party module inside the standard free distribution. Needing an admin to
+  *activate or configure* a bundled module changes nothing — activation is not
+  installation.
+- **Anything installed separately: not eligible.** First-party extension from a
+  marketplace, third-party or community plugin, external authentication
+  gateway, paid module, subscription entitlement, or trial — none of these can
+  be certified as the product's capability. An independently distributed
+  extension never inherits its host product's certification identity.
+- **A required counterpart is not an implementation.** A product acting as
+  OIDC RP against some external IdP, or binding to an external LDAP directory,
+  is exercising its own implementation — eligible. An external component
+  *supplying* the implementation the product lacks is not.
+- **The protocol role must match the claim** — OIDC Provider vs Relying Party,
+  SAML IdP vs SP, LDAP binding vs being an LDAP server. Evidence for the wrong
+  role supports nothing.
+
+The applicant declares the model per claim in the badge's
+[`implementations`](/docs/spec#fields) field; the reviewer verifies the
+declaration against the evidence. Schema and the signing-time eligibility gate
+refuse anything outside the boundary mechanically, but the judgment of
+*whether "bundled" is actually true for this edition and version* is the
+reviewer's.
+
+## Evidence, claim by claim
+
+For **each** requested claim, the review establishes all six, against the
+declared edition and exact version:
+
+1. The capability exists in the evaluated product version.
+2. It is available without commercial entitlement.
+3. It belongs to the evaluated product distribution (not a separate download).
+4. No separately installed extension supplies the claimed functionality.
+5. The product implements the correct protocol role for the badge type.
+6. The evidence actually covers the declared edition and version.
+
+Public endpoint availability, a green CI run, or generic protocol
+documentation are each **insufficient on their own** — none of them answers
+points 2–4.
+
+## Eligibility verdicts
+
+A claim's eligibility decision takes exactly two values: **eligible** or
+**not eligible**. An assessment that is still incomplete stays in review — it
+is *not* a third verdict. Words like "candidate", "potentially eligible" or
+"pending verification" describe work in progress and never authorize
+issuance: nothing is signed until every claim in the application is
+explicitly eligible. Eligibility is also not lifecycle status: `pending`,
+`certified`, `revoked` describe where a badge is in its life, not whether a
+claim met the boundary.
+
 ## The evidence bar
 
 - **Public, stable URLs** stating the capability and the tier it ships in —
@@ -57,6 +114,34 @@ in the application PR and in the badge's `notes`**, the decision lands in the
 [review ledger](/docs/governance#the-review-ledger) under the account that
 made it, and a wrong call can be [disputed](/docs/governance#disputes-and-appeals)
 in public, against that written reasoning.
+
+## Worked reference assessments
+
+Three real products, assessed **on documentation alone**, to calibrate the
+boundary. These are reference cases for reviewers — *not* authorizations to
+certify: an actual application still pins an exact version, verifies the
+distribution contents and licensing, and goes through the full review.
+
+**authentik (open source)** — an identity provider whose free distribution
+natively implements the IdP role plus LDAP, OIDC and SAML:
+`free-sso-idp`, `free-ldap-support`, `free-oidc-support`, `free-saml-support`
+all documentary-eligible as `native`; `multi-idp-ready` follows from any two.
+(Pricing: goauthentik.io/pricing; sources and providers docs: docs.goauthentik.io.)
+
+**Nextcloud (community edition)** — the bundled first-party `user_ldap` app
+ships inside the standard distribution and only needs admin activation:
+`free-ldap-support` is documentary-eligible as `bundled` +
+`activation_required`. Its OIDC and SAML support, by contrast, lives in
+separately installed apps from the app store (`oidc`, `user_oidc`,
+`user_saml`) — **outside the boundary**, however official they are. No
+`free-sso-idp`, no `free-oidc-support`, no `free-saml-support`, and with one
+eligible foundational claim, no `multi-idp-ready`.
+
+**Gitea (open source)** — native LDAP authentication, a native OAuth2/OIDC
+provider, and native OIDC client support: `free-sso-idp`,
+`free-ldap-support`, `free-oidc-support` documentary-eligible as `native`,
+hence `multi-idp-ready`. SAML is documented as an enterprise feature —
+commercial entitlement, **not eligible** as `free-saml-support`.
 
 See also: [apply](/apply) · [governance](/docs/governance) ·
 [badge specification](/docs/spec)

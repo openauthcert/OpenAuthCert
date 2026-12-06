@@ -35,6 +35,8 @@ import {
   signBadge,
   verifyBadge,
   schemaErrors,
+  eligibilityErrors,
+  requiresImplementations,
   addMonthsIso,
   nowIso,
   DEFAULT_VALIDITY_MONTHS,
@@ -186,6 +188,14 @@ function cmdValidate(values: Record<string, unknown>): void {
     if (pathErr) problems.push(`${entry.rel}: ${pathErr}`);
     const errors = schemaErrors(entry.badge);
     for (const e of errors) problems.push(`${entry.rel}: schema ${e}`);
+    // Certification-boundary rules the schema cannot express: the composite
+    // multi-idp-ready claim, implementations/badge_types coherence, and the
+    // claim-level metadata required on everything signed since 2026-12-07.
+    for (const e of eligibilityErrors(entry.badge, {
+      requireImplementations: requiresImplementations(entry.badge),
+    })) {
+      problems.push(`${entry.rel}: eligibility ${e}`);
+    }
     // Applications may sit unsigned while pending/denied; everything the
     // Initiative asserts (certified/revoked) must carry a valid signature.
     const unsignedAllowed =

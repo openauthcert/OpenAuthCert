@@ -216,6 +216,15 @@ jobs:
             echo "::error::non-regular file (e.g. symlink) under registry/badge-registry — refused"; exit 1
           fi
 
+          # Certification-boundary eligibility gate (script from BASE, data
+          # from the application): every foundational claim must declare an
+          # eligible implementation model (native/bundled) and carry evidence;
+          # multi-idp-ready needs two distinct foundational claims. An
+          # application that skipped the eligibility assessment stops HERE,
+          # before any signing.
+          APPLICATION_FILES="$(printf '%s\n' "${FILES[@]}")" \
+            node scripts/check-application-eligibility.mjs
+
           # Carry the vendor-directory entry over (new vendors add theirs in
           # the application PR). Strictly additive: existing entries must be
           # byte-identical, new ids must belong to the badges being signed,

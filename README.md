@@ -19,6 +19,8 @@
 
 OpenAuthCert certifies that software products offer **open-identity support in their free tier**. Each certification (badge) is an Ed25519-signed JSON document in this repository's public registry, verifiable offline against the Initiative's public key — and re-checked nightly against the vendor's live endpoints.
 
+Certification describes **the product itself** (the identified edition and version, as its standard free distribution ships): a capability counts only when it is native or a bundled first-party module — never when a separately installed extension, community plugin, external authentication gateway or paid module supplies it. Each claim records its implementation model in the badge's signed `implementations` field; see the [certification boundary](https://openauthcert.org/docs/spec#certification-boundary).
+
 Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0** · Registry data: **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** (credit "OpenAuthCert — openauthcert.org")
 
 ---

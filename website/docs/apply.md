@@ -29,6 +29,17 @@ Pick the [badge type](/docs/spec#badge-types) you are claiming and make sure the
 available **in your product's free tier** — not trialware, not seat-limited to
 uselessness, not behind an "enterprise" paywall.
 
+Then check the [certification boundary](/docs/spec#certification-boundary):
+the capability must be provided by **the product distribution itself** —
+implemented natively, or as a first-party module bundled with the standard
+free distribution (needing admin activation is fine). A capability that only
+exists after separately installing an extension (even your own official one),
+a community plugin, an external authentication gateway, or a paid module is
+**not certifiable** for the product. Also make sure your product implements
+the **role** the badge type names — OIDC RP for `free-oidc-support`, the
+provider role for `free-sso-idp`, SAML SP for `free-saml-support`, directory
+binding for `free-ldap-support`.
+
 ## 2. Prepare the badge JSON
 
 Fork the repository on GitHub, create a branch, and add one file at the canonical
@@ -59,6 +70,10 @@ include `issued_at` or `expires_at`: the Initiative stamps both at signing.
   ],
   "status": "pending",
   "submission": "vendor",
+  "implementations": {
+    "free-oidc-support": { "model": "native" },
+    "free-saml-support": { "model": "native" }
+  },
   "evidence_urls": [
     "https://example.com/docs/sso",
     "https://example.com/pricing"
@@ -73,6 +88,18 @@ include `issued_at` or `expires_at`: the Initiative stamps both at signing.
 ```
 
 (`checks` is optional — see below for when to declare it.)
+
+`implementations` is the [certification boundary](/docs/spec#certification-boundary)
+made explicit: for **each** foundational claim, declare how your product
+provides it — `"native"` (implemented in the product) or `"bundled"`
+(first-party module shipped inside the standard free distribution; add
+`"activation_required": true` when an admin has to switch it on). The
+composite `multi-idp-ready` claim gets **no** entry — it follows from two or
+more distinct eligible claims. There is deliberately no value for separately
+installed extensions, plugins, gateways or paid modules: if that is how the
+capability arrives, it is outside the boundary and cannot be applied for.
+Signing is refused mechanically when any foundational claim lacks its
+`implementations` entry.
 
 If your vendor is new to the registry, add its entry to
 `registry/vendor-registry/vendors.json` in the same PR:
@@ -102,6 +129,10 @@ For a hypothetical on-premises product, add `registry/badge-registry/example-ven
   "badge_types": ["free-ldap-support", "free-oidc-support"],
   "status": "pending",
   "submission": "community",
+  "implementations": {
+    "free-ldap-support": { "model": "bundled", "activation_required": true },
+    "free-oidc-support": { "model": "native" }
+  },
   "evidence_urls": [
     "https://example.com/docs/authentication",
     "https://example.com/pricing"
@@ -230,7 +261,11 @@ The maintainer side of this pipeline is documented step by step in
 - **Review renewal (badges with any review-verified claim)** — a badge carrying
   `free-oidc-support`, `free-ldap-support` (always) or `multi-idp-ready` renews
   through a review PR (same process as applying) before expiry: those claims are
-  review-verified by policy, at issuance and at renewal.
+  review-verified by policy, at issuance and at renewal. The renewal review
+  re-checks the [certification boundary](/docs/spec#certification-boundary),
+  and a badge issued before the boundary metadata existed picks up its
+  `implementations` entries at this point — grandfathering lasts exactly one
+  certification cycle.
 - **If it expires anyway** — the badge displays as **expired** everywhere (registry,
   embedded SVG, `/verify`) until renewed; nothing is deleted, and renewal is the same
   process at any later date.

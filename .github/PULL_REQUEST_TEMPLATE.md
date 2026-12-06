@@ -14,6 +14,16 @@ See the full guide: https://openauthcert.org/apply
 - [ ] The badge JSON has `"spec_version": "2"`, `"status": "pending"`, an
       empty `"digital_signature"`, and **no** `issued_at`/`expires_at`
       (the Initiative stamps dates at signing).
+- [ ] Every foundational claim in `badge_types` has its entry in
+      `implementations` (`"native"` or `"bundled"`), and the capability is
+      provided by the product's standard free distribution itself — **not** by
+      a separately installed extension, community plugin, external
+      authentication gateway, paid module or trial
+      (see the [certification boundary](https://openauthcert.org/docs/spec#certification-boundary)).
+- [ ] Each claim matches the protocol role its badge type certifies
+      (OIDC RP for `free-oidc-support`, provider role for `free-sso-idp`,
+      SAML SP for `free-saml-support`, directory binding for
+      `free-ldap-support`).
 - [ ] My vendor has an entry in `registry/vendor-registry/vendors.json`
       (added in this PR if new).
 - [ ] Vendor-submitted: the challenge file is live at

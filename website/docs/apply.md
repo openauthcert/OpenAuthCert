@@ -252,7 +252,10 @@ The maintainer side of this pipeline is documented step by step in
 
 - **Automatic renewal (fully probe-covered badges)** — renewal is automatic only
   when **every** certified claim is probe-covered: `free-sso-idp` (via your own OIDC
-  discovery document) and `free-saml-support` (via your own SP metadata). If the
+  discovery document) and `free-saml-support` (via your own SP metadata) — and the
+  badge already carries its claim-level
+  [`implementations`](/docs/spec#certification-boundary) metadata (a badge issued
+  before that field existed goes through one review renewal first). If the
   nightly probe record is clean, renewal needs **no action from anyone**: in the
   weeks before expiry the `renew-badges` workflow re-signs the badge for another
   12 months, extending from the old expiry date. The probe re-verifies that the

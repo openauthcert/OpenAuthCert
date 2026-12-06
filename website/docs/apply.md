@@ -143,9 +143,13 @@ Open the PR from your fork. By opening an application PR you agree that everythi
 in it becomes part of the public registry, published under CC BY 4.0
 ([terms](/terms)). CI (`validate-badges`) immediately checks the schema and
 the registry path. **A red check means the PR cannot merge** — the errors are listed
-in the CI log; push fixes to your branch and it re-runs. Nothing is closed
-automatically; maintainers close applications only after an extended period of
-inactivity.
+in the CI log; push fixes to your branch and it re-runs. One red check is
+different: **`registry-gate` stays red on every application PR, by design** — it
+exists so that unsigned badges can never merge directly, and it turns green only
+on the certification PR the Initiative's signing run opens. It is not yours to
+fix, and asking for a direct merge won't help. Nothing is closed
+automatically while your application is pending; maintainers close applications
+only after an extended period of inactivity.
 
 CI also runs the **domain challenge** (`verify-vendor`): the vendor you apply
 for must vouch for *your GitHub account* on its own domain. Make sure your
@@ -187,12 +191,31 @@ badge JSON based on findings.
 
 ## 6. Certification (signing)
 
-On approval, a maintainer triggers the `sign-badge` workflow with your PR number.
-GitHub Actions — using the Initiative's key, which never leaves the repository's
-secret store — flips the badge to `certified`, stamps `issued_at` and
-`expires_at` (+12 months), signs it, and opens an auto-merging PR that closes yours.
-The site redeploys automatically; your badge appears in the [registry](/registry)
-within minutes.
+On approval, a maintainer triggers the `sign-badge` workflow with your PR number
+and the exact commit they reviewed (so pushing after approval means a fresh
+review). GitHub Actions — using the Initiative's key, which never leaves the
+repository's secret store, behind one more human approval — flips the badge to
+`certified`, stamps `issued_at` and `expires_at` (+12 months), signs it, and
+opens an auto-merging certification PR. Once that PR merges, your application PR
+is closed automatically. The site redeploys; your badge appears in the
+[registry](/registry) within minutes.
+
+## What happens after you submit
+
+- **Within minutes** — CI reports. `validate-badges` (schema + registry path)
+  must be green, and `verify-vendor` too for vendor submissions; push fixes
+  until they are. `registry-gate` stays **red for the whole life of your
+  application** — that is normal, and not yours to fix.
+- **Days** — a maintainer reviews your evidence against the published
+  [criteria](/docs/review-criteria) and asks questions publicly in the PR thread.
+- **On approval** — the maintainer dispatches the signing run pinned to the
+  exact commit they reviewed; a second human approval releases the signing key,
+  and a certification PR opens carrying your signed badge.
+- **Automatically** — the certification PR merges once its checks pass, your
+  application PR is closed, and your badge goes live.
+
+The maintainer side of this pipeline is documented step by step in
+[maintainer operations](/docs/operations).
 
 ## Keeping your certification
 

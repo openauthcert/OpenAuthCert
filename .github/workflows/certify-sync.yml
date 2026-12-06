@@ -1,0 +1,93 @@
+name: certify-sync
+
+# Several approved signings in flight = several certify/* PRs branched from
+# the same main, each appending to the review ledger (and sometimes to the
+# vendor directory). The first one to merge leaves the rest conflicted and
+# their auto-merge stalled. This workflow heals that automatically: on every
+# registry change landing on main, each remaining open certify/* PR gets
+# main merged into it, with the two known append-only collisions (ledger
+# lines, vendor entries) resolved by union. Checks re-run, auto-merge
+# cascades, nobody touches anything by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'registry/**'
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: certify-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          # Pushes to certify branches must re-trigger their PR checks,
+          # which github.token-pushed commits would not.
+          token: ${{ secrets.OAC_BOT_TOKEN || github.token }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Build core + CLI
+        run: pnpm --filter @openauthcert/cli... build
+      - name: Update every open certify PR onto the new main
+        env:
+          GH_TOKEN: ${{ secrets.OAC_BOT_TOKEN || github.token }}
+        run: |
+          set -o pipefail
+          git config user.name "oac-bot"
+          git config user.email "bot@openauthcert.org"
+          BRANCHES=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | select(.head.ref | startswith("certify/")) | .head.ref')
+          if [ -z "$BRANCHES" ]; then
+            echo "no open certify PRs — nothing to sync"; exit 0
+          fi
+          for branch in $BRANCHES; do
+            echo "::group::sync $branch"
+            git fetch origin "$branch"
+            git checkout -B sync-work "origin/$branch"
+            if git merge --no-edit origin/main; then
+              echo "clean merge"
+            else
+              # Union-resolve the two known append-only collisions; anything
+              # else conflicting is NOT ours to guess — leave the PR alone
+              # and say so.
+              UNRESOLVED=0
+              if git status --porcelain | grep -q "^UU registry/review-ledger.jsonl"; then
+                git show origin/main:registry/review-ledger.jsonl > "$RUNNER_TEMP/ledger-main.jsonl"
+                git show "origin/$branch:registry/review-ledger.jsonl" > "$RUNNER_TEMP/ledger-branch.jsonl"
+                LEDGER_OURS="$RUNNER_TEMP/ledger-main.jsonl" LEDGER_THEIRS="$RUNNER_TEMP/ledger-branch.jsonl" \
+                  node scripts/merge-registry-union.mjs
+                git add registry/review-ledger.jsonl
+              fi
+              if git status --porcelain | grep -q "^UU registry/vendor-registry/vendors.json"; then
+                git show origin/main:registry/vendor-registry/vendors.json > "$RUNNER_TEMP/vendors-main.json"
+                git show "origin/$branch:registry/vendor-registry/vendors.json" > "$RUNNER_TEMP/vendors-branch.json"
+                VENDORS_OURS="$RUNNER_TEMP/vendors-main.json" VENDORS_THEIRS="$RUNNER_TEMP/vendors-branch.json" \
+                  node scripts/merge-registry-union.mjs
+                git add registry/vendor-registry/vendors.json
+              fi
+              if git status --porcelain | grep -q "^UU"; then
+                echo "::warning::$branch has conflicts outside the ledger/vendor union — re-run sign-badge for its application instead"
+                git merge --abort
+                UNRESOLVED=1
+              else
+                git commit --no-edit
+              fi
+              [ "$UNRESOLVED" = "1" ] && { echo "::endgroup::"; continue; }
+            fi
+            # The whole registry must still validate before we touch the PR.
+            node packages/cli/dist/cli.js validate --pub specs/badge-spec/public.pem
+            git push origin "HEAD:$branch"
+            echo "::endgroup::"
+          done

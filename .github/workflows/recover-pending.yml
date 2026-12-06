@@ -118,6 +118,13 @@ jobs:
               node scripts/verify-vendor-domain.mjs
           fi
 
+          # The same certification-boundary eligibility gate sign-badge runs:
+          # every foundational claim needs its implementations entry (eligible
+          # models only) and evidence — recovery must not become a path around
+          # the boundary.
+          APPLICATION_FILES="$BADGE_PATH" \
+            node scripts/check-application-eligibility.mjs
+
           branch="certify/recover-${{ github.run_id }}"
           git checkout -B "$branch"
 

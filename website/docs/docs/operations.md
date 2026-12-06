@@ -18,7 +18,8 @@ own page: [review criteria](/docs/review-criteria).
 2. **Review** — a maintainer checks the evidence against the
    [review criteria](/docs/review-criteria) and notes the exact head commit reviewed.
 3. **Dispatch** — the maintainer runs the `sign-badge` workflow with the PR number
-   and that exact head SHA.
+   (and, in strict mode only, the reviewed head SHA — normally the run captures
+   and displays the head itself).
 4. **Environment approval** — the run pauses until a required reviewer approves
    the `OpenAuthCert-signing` environment; only then can it read the signing key.
 5. **Certification PR** — the run re-checks the domain challenge, signs the badge
@@ -79,8 +80,9 @@ exactly that displayed content; a push to the application in between still
 hits the stale-review refusal. Fill `head_sha` only for strict mode (it is
 then checked against the live head before anything runs).
 
-You sign a *commit*, not a PR: the dispatch takes the full head commit SHA you
-reviewed, and the run refuses anything else. This repository uses SHA-256 object
+You sign a *commit*, not a PR: the run pins the exact head commit — captured
+and displayed by the resolve job, or supplied by you in strict mode — and
+refuses anything else. This repository uses SHA-256 object
 names, so the SHA is **64 lowercase hex characters** — not the 40 of SHA-1, and
 never an abbreviation. Get it from the API:
 
@@ -108,13 +110,13 @@ The run then:
 2. pins the PR head to your `head_sha` and stops if the branch has moved;
 3. accepts only newly *added* `pending` badge files at canonical paths (never
    modifications, never symlinks);
-4. runs the **eligibility gate**: every foundational claim must carry its
-   `implementations` entry (eligible models only) with evidence, and
-   `multi-idp-ready` must rest on two distinct foundational claims — an
-   application that skipped the eligibility assessment stops here, before
-   anything is signed;
-5. re-runs the domain challenge at signing time (the PR's own green check is
+4. re-runs the domain challenge at signing time (the PR's own green check is
    advisory);
+5. runs the **eligibility gate**: every foundational claim must carry its
+   `implementations` entry (eligible models only) and the badge its public
+   evidence, and `multi-idp-ready` must rest on two distinct foundational
+   claims — an application that skipped the eligibility assessment stops
+   here, before anything is signed;
 6. verifies the signing key matches the committed public key, signs, appends the
    [review ledger](/docs/governance#the-review-ledger) entry and opens the
    certification PR.

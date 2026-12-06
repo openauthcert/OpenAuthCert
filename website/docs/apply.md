@@ -264,8 +264,8 @@ The maintainer side of this pipeline is documented step by step in
   review-verified by policy, at issuance and at renewal. The renewal review
   re-checks the [certification boundary](/docs/spec#certification-boundary),
   and a badge issued before the boundary metadata existed picks up its
-  `implementations` entries at this point — grandfathering lasts exactly one
-  certification cycle.
+  `implementations` entries at this point — grandfathering ends at the
+  badge's next review.
 - **If it expires anyway** — the badge displays as **expired** everywhere (registry,
   embedded SVG, `/verify`) until renewed; nothing is deleted, and renewal is the same
   process at any later date.

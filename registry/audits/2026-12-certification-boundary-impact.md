@@ -22,8 +22,9 @@ implementation metadata.
 ## 1. acme-cloud / cloud-sso / 1.0.0
 
 - **Claims:** `free-oidc-support`, `free-saml-support`
-- **Existing evidence:** fictional (`.test` domains); the entry is the
-  documented format example (`example: true` vendor), not a real certification.
+- **Existing evidence:** a self-referential spec link; the vendor itself is
+  fictional (`.test` website per RFC 6761) — the entry is the documented
+  format example (`example: true` vendor), not a real certification.
 - **Boundary discrepancy:** none — the entry certifies nothing real.
 - **Remediation:** when the example is next re-signed for documentation
   purposes, include `implementations` so the example demonstrates the full
@@ -135,5 +136,8 @@ external authentication implementation, or a commercial entitlement.** The
 discrepancies found are process-level (certification issued while the notes
 still describe verification as pending — community submissions reviewed on
 documentary evidence) plus one open scope question (PMG LDAP). The boundary
-rules shipped with this report make the process gap unrepeatable: issuance now
-mechanically requires the completed claim-level eligibility assessment.
+rules shipped with this report make the *metadata omission* unrepeatable:
+issuance now mechanically requires declared claim-level implementation
+metadata and evidence. Whether the recorded verification is actually complete
+remains a human judgment — the binary eligibility-verdict rule in the review
+criteria is what closes that part of the gap.

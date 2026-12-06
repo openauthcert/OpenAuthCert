@@ -130,7 +130,7 @@
     },
     "implementations": {
       "type": "object",
-      "description": "Per-claim implementation model — the certification boundary made machine-readable. Every key names a foundational capability from badge_types; the value states HOW the evaluated product provides it. Only boundary-eligible models exist in this schema: a capability provided by a separately installed extension (first- or third-party), a community plugin, an external authentication gateway, or a paid module/subscription/trial CANNOT be declared and is not certifiable against this product. multi-idp-ready is composite and never appears here. Optional on badges issued before 2026-12-07; required (one entry per foundational claim) on every badge issued after. Signed like every field.",
+      "description": "Per-claim implementation model — the certification boundary made machine-readable. Every key names a foundational capability from badge_types; the value states HOW the evaluated product provides it. Only boundary-eligible models exist in this schema: a capability provided by a separately installed extension (first- or third-party), a community plugin, an external authentication gateway, or a paid module/subscription/trial CANNOT be declared and is not certifiable against this product. multi-idp-ready is composite and never appears here. Optional on badges issued before 2026-12-07; required (one entry per foundational claim) on every badge issued on or after that date. Signed like every field.",
       "additionalProperties": false,
       "properties": {
         "free-sso-idp": {

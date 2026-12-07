@@ -1,0 +1,35 @@
+{
+  "spec_version": "2",
+  "vendor": "gitea",
+  "application": "gitea",
+  "version": "28.4.0",
+  "badge_types": [
+    "free-sso-idp",
+    "free-ldap-support",
+    "free-oidc-support",
+    "multi-idp-ready"
+  ],
+  "status": "certified",
+  "submission": "community",
+  "implementations": {
+    "free-sso-idp": {
+      "model": "native"
+    },
+    "free-ldap-support": {
+      "model": "native"
+    },
+    "free-oidc-support": {
+      "model": "native"
+    }
+  },
+  "evidence_urls": [
+    "https://docs.gitea.com/administration/authentication",
+    "https://docs.gitea.com/development/oauth2-provider",
+    "https://about.gitea.com/",
+    "https://github.com/go-gitea/gitea/releases"
+  ],
+  "notes": "Community submission for open-source Gitea (MIT license, free self-hosted), assessed on vendor documentation for 28.4.0. Native OAuth2/OIDC provider with discovery endpoint (SSO IdP role), native LDAP authentication sources via BindDN and simple auth (directory binding), and native OAuth2/OpenID Connect login sources (OIDC RP role). SAML authentication is documented as a Gitea Enterprise feature (commercial entitlement) and is deliberately NOT claimed. No public endpoint is asserted; live checks omitted.",
+  "digital_signature": "NlQrFCctv+30k6z6m98e0Lmmb1GM1Ech84hyAs3yYwFDxPS4U6JL8JHHSSAUFfPOhgksM1dS2RtbqnMJ2gYbAg==",
+  "issued_at": "2026-12-07T09:19:34Z",
+  "expires_at": "2027-12-07T09:19:34Z"
+}

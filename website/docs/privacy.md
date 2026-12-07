@@ -23,7 +23,11 @@ reporting linked there.
 
 - **No cookies.** This site sets none.
 - **No analytics, no trackers, no ad tech.** We embed no third-party scripts, fonts or
-  pixels.
+  pixels — with one disclosed exception: the [donate](/donate) page embeds
+  GitHub's Sponsors button in an iframe served by github.com, which receives
+  your request there and operates under
+  [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
+  Every other page is free of third-party content.
 - **No data-collecting forms.** The search and verify fields run entirely in your
   browser; nothing you type is transmitted or stored. All [contact](/contact) runs
   through GitHub, on GitHub's own pages.

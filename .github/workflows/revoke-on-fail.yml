@@ -56,6 +56,9 @@ jobs:
             echo "::error::OAC_BOT_TOKEN is not configured — a PR opened with github.token never gets CI and cannot merge"; exit 1
           fi
           ( umask 077; printf '%s' "$OAC_PRIVATE_KEY_B64" > "$RUNNER_TEMP/seed.b64" )
+          # Trust-root check BEFORE anything is signed: the secret must derive
+          # the committed public key, or the run stops with a clear error.
+          SEED_FILE="$RUNNER_TEMP/seed.b64" node scripts/check-signing-key.mjs
           if [ -n "$NOTES" ]; then
             node packages/cli/dist/cli.js revoke "$BADGE_PATH" \
               --seed-b64 "@$RUNNER_TEMP/seed.b64" --notes "$NOTES"

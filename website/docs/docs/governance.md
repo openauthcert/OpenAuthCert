@@ -52,7 +52,12 @@ come from different people.
 - `pending` — submitted for review; not yet approved or signed.
 - `certified` — approved and signed by the Initiative; evidence verified.
 - `revoked` — certification withdrawn; requires `revoked_at` and a note.
-- `denied` — application rejected; kept in history for transparency.
+- `denied` — application rejected. A denied badge file never lands on `main`
+  (the registry gate admits only signed `certified`/`revoked` badges): the
+  record of a denial is the closed application PR with its written reasoning,
+  plus a hand-appended `denied` entry in the
+  [review ledger](#the-review-ledger). Re-applying later with new evidence is
+  always allowed.
 
 Additionally, a signed `certified` badge is displayed as **expired** once its
 `expires_at` passes. Expiry is *computed*, not re-signed — exactly as a TLS
@@ -88,9 +93,14 @@ opened the application PR. No email addresses are collected or published.
 3. **Review** — the maintainer verifies the evidence against the published
    [review criteria](/docs/review-criteria) and discusses publicly on the PR.
 4. **Signing** — on approval, the maintainer dispatches the `sign-badge` workflow
-   with the application PR number and the exact head commit they reviewed; a push
-   after review makes the run refuse. The run waits for approval of the gated
-   `OpenAuthCert-signing` environment, re-runs the domain challenge, and signs the
+   with just the application PR number; the run captures and displays the exact
+   head commit to be signed, and approving the gated `OpenAuthCert-signing`
+   environment confirms exactly that content (a push in between makes the run
+   refuse; supplying the reviewed head SHA is optional strict mode). Before
+   anything is signed, the run re-runs the domain challenge and the
+   certification-boundary **eligibility gate** — every foundational claim needs
+   its reviewed `implementations` entry and public evidence, and `multi-idp-ready`
+   two distinct foundational claims. It then signs the
    canonical payload with the Initiative's Ed25519 key inside GitHub Actions. The
    key lives only in the environment's secret store; it is never downloaded, and
    vendors never sign.
@@ -105,8 +115,11 @@ Certification is an ongoing commitment, enforced by three mechanisms:
 
 1. **Expiry/renewal** — every badge carries a signed `expires_at`, 12 months after
    issuance. Renewal is **automatic** only when every certified claim is
-   probe-covered (SSO-IdP, SAML-SP) and the probe record is clean: in the weeks
-   before expiry the `renew-badges` workflow re-signs them. The probe re-verifies
+   probe-covered (SSO-IdP, SAML-SP), the probe record is clean and fresh (≤ 72 h),
+   and the badge already carries its per-claim `implementations` metadata — a
+   badge issued before that field existed renews through one fresh review first.
+   Inside a window of 30 days before expiry (plus a 30-day grace period after)
+   the `renew-badges` workflow re-signs them. The probe re-verifies
    that the declared public endpoints are still present and answering; free-ness is
    established by human review at issuance. Badges carrying any review-verified
    claim (OIDC-RP, LDAP always, multi-IdP) renew through a fresh review PR.
@@ -154,7 +167,7 @@ auto-revoke workflows append action `renewed` / `revoked` attributed to the
 automation, with the triggering run URL and the evidence commit. Each append
 happens in the same commit as the registry change, so the record can never drift
 from the registry and its full history is plain `git log`. Denials and other
-manual decisions are appended by hand in the same format. The
+manual decisions are appended by hand in the same format (action `denied`). The
 [registry](/registry) page shows each badge's latest review entry (approved-by) —
 the site reads the ledger at build time. The ledger is deliberately a repository
 file rather than a page of its own: traceability without turning reviewers into a

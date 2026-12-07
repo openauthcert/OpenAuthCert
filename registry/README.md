@@ -9,14 +9,20 @@ data.
   per certified release. The signed payload is the whole document minus
   `digital_signature`, canonicalized per the
   [badge specification](https://openauthcert.org/docs/spec).
-- `vendor-registry/vendors.json` — the vendor directory. Entry fields:
-  `id` (matches the registry path segment), `name`, `website` (https),
-  and `example: true` only for documentation examples.
+- `vendor-registry/vendors.json` — the vendor directory: a top-level
+  `version` date (maintained by tooling — applicants leave it unchanged)
+  and the `vendors` array. Entry fields: `id` (matches the registry path
+  segment), `name`, `website` (https — required for the domain challenge),
+  optional `contact` (a published business address only, never personal),
+  and `example: true` only for documentation examples (never set it
+  yourself).
 - `review-ledger.jsonl` — one JSON line per certification decision, human
   and automated. Fields: `ts`, `action` (`certified` · `renewed` ·
-  `revoked`), `slugs`, `reviewed_by` (the GitHub account that dispatched
-  the signing run, or the automation id with its run URL in `note`),
-  `pr`, `head_sha`, optional `note`.
+  `revoked` · `denied`), `slugs`, `reviewed_by` (the GitHub account that
+  dispatched the signing run, or the automation id with its run URL in
+  `note`), `pr`, `head_sha`, optional `note`.
+- `audits/` — point-in-time audit reports over the registry (e.g. the
+  certification-boundary impact report); documentation, not signed data.
 - `evidence/` — empty on `main`; the nightly probe's dated evidence lives on
   the append-only `evidence-data` branch. Evidence lives ONLY there: a PR
   from the `evidence-data` branch must never be merged into `main` (the

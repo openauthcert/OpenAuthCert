@@ -19,7 +19,7 @@ Search the [registry](/registry) and the [vendor directory](https://github.com/o
 | Community applying for a new vendor | Yes | `community` | No |
 | Community applying for an existing vendor | No | `community` | No |
 
-Vendor registration identifies the organization; domain verification establishes that the GitHub applicant represents it. Neither proves that a product offers free authentication. All four routes require the same evidence review and Initiative signature.
+Vendor registration identifies the organization; domain verification establishes that the GitHub applicant represents it. Neither proves that a product offers free authentication. All four routes require the same evidence review and the Initiative's signature.
 
 For a new vendor, choose a unique, stable lowercase ID, preferably a recognizable organization slug. Vendor and application IDs must match `^[a-z0-9][a-z0-9._-]*$`. Reuse the existing vendor ID for every product and version; do not create a second entry or change existing entries. Release identifiers match `^[A-Za-z0-9][A-Za-z0-9._-]*$`.
 
@@ -143,7 +143,7 @@ For a hypothetical on-premises product, add `registry/badge-registry/example-ven
 }
 ```
 
-These URLs and IDs are illustrative; replace them with actual public evidence and identifiers. If the vendor is new, append its ID, name and HTTPS website to the existing vendors array in the same PR. If it already exists, leave the directory unchanged. For a direct vendor application, use the same structure with `"submission": "vendor"` and publish the domain challenge described below. An absent submission field defaults to vendor, so declare it explicitly.
+These URLs and IDs are illustrative; replace them with actual public evidence and identifiers. If the vendor is new, append its ID, name and HTTPS website to the existing vendors array in the same PR. If it already exists, leave the directory unchanged. For a direct vendor application, use the same structure with `"submission": "vendor"` and publish the domain challenge described below. An absent `submission` field defaults to `vendor`, so declare it explicitly.
 
 The PR may add new badge files and, when needed, append matching new vendor entries to `registry/vendor-registry/vendors.json`. Do not modify or remove existing badge files or vendor entries, or include unrelated files.
 
@@ -157,7 +157,7 @@ Two different kinds of supporting material — don't mix them up:
   certification, forever. These URLs must stay valid for the life of the badge —
   moving them reads as a failure. For cloud/SaaS products with SSO-IdP or SAML
   claims, reviewers will normally expect `checks`; those claims, with matching
-  checks, are displayed as *probe · nightly*, claims without as *review-verified*.
+  checks, are displayed as *probe · nightly*; claims without, as *review-verified*.
   OIDC (RP) claims are always review-verified by policy — a discovery document is
   the IdP's artifact, not your product's — though an optional `docs` check monitors
   your public documentation. LDAP claims are likewise always review-verified — no
@@ -246,7 +246,7 @@ On approval, a maintainer triggers the `sign-badge` workflow with just your PR
 number; the workflow captures and pins the exact commit under review and signs
 only that (pushing after capture is refused, so a push after approval means a
 fresh review). GitHub Actions — using the Initiative's key, which never leaves the
-repository's secret store, behind one more human approval — flips the badge to
+repository's secret store and is released only behind one more human approval — flips the badge to
 `certified`, stamps `issued_at` and `expires_at` (+12 months), signs it, and
 opens an auto-merging certification PR. Once that PR merges, your application PR
 is closed automatically. The site redeploys; your badge appears in the
@@ -299,7 +299,7 @@ The maintainer side of this pipeline is documented step by step in
   its own version until it expires. Certify the releases deployers actually
   pin, not every patch.
 - **Continuous compliance** — the nightly probe re-tests your `checks` endpoints. If
-  the certified feature disappears or moves behind a paywall for **7 consecutive probe
+  your declared endpoints fail for **seven consecutive probe
   runs**, the badge is re-signed as **revoked** (after a human approval of the signing
   run) via a public PR that a maintainer merges.
 

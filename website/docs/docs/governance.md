@@ -19,11 +19,11 @@ to trust a person:
 
 - every decision is a signed artifact you can verify yourself;
 - the signing key sits behind a gated GitHub environment whose approvals are public;
-- an offline, encrypted escrow copy of the key exists with a second custodian (to be
-  named here);
+- an offline, encrypted escrow copy of the key exists with a second custodian
+  (custodian to be named on this page once appointed);
 - every badge expires on its own after 12 months.
 
-The expiry doubles as a dead-man's switch: every signing run needs a human approval,
+The expiry doubles as a dead man's switch: every signing run needs a human approval,
 so if the maintainer disappears, no new signatures can be produced and every badge
 visibly lapses to **expired** within 12 months. The registry fails safe rather than
 going stale-but-green.
@@ -33,7 +33,7 @@ self-approval. It defends against stolen credentials and runaway automation, not
 against the maintainer. What defends against the maintainer is that every artifact —
 every badge, probe record, ledger entry and key rotation — is public and verifiable.
 
-The maintainer discloses employer and affiliations in this file before reviewing any
+The maintainer discloses their employer and affiliations in this file before reviewing any
 application from an affiliated vendor; such applications are flagged on the PR and
 left open for public comment for 14 days before signing.
 
@@ -118,8 +118,8 @@ Certification is an ongoing commitment, enforced by three mechanisms:
    probe-covered (SSO-IdP, SAML-SP), the probe record is clean and fresh (≤ 72 h),
    and the badge already carries its per-claim `implementations` metadata — a
    badge issued before that field existed renews through one fresh review first.
-   Inside a window of 30 days before expiry (plus a 30-day grace period after)
-   the `renew-badges` workflow re-signs them. The probe re-verifies
+   Inside a window of 30 days before expiry (plus a 30-day grace period after),
+   the `renew-badges` workflow re-signs those badges. The probe re-verifies
    that the declared public endpoints are still present and answering; free-ness is
    established by human review at issuance. Badges carrying any review-verified
    claim (OIDC-RP, LDAP always, multi-IdP) renew through a fresh review PR.

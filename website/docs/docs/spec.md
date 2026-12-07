@@ -164,7 +164,7 @@ hold the signing key — see [Governance](/docs/governance).
   ([apply](/apply#keeping-your-certification)).
 - **Revocation is explicit**: the Initiative re-signs the badge with
   `status: "revoked"` + `revoked_at`, manually or automatically after
-  **7 consecutive** nightly probe failures (a full week).
+  **seven consecutive** nightly probe failures (a full week).
 
 ## Registry layout
 

@@ -5,17 +5,17 @@ description: How the OpenAuthCert website handles data — no cookies, no analyt
 
 # Privacy policy
 
-*Last updated: 7 December 2026.*
+*Last updated: December 7, 2026.*
 
 OpenAuthCert is built to be privacy-minimal. This page describes, in plain language,
 everything this website does with data.
 
 ## Who we are
 
-"We" is the **OpenAuthCert Initiative** — the responsible maintainer of the
-[openauthcert GitHub organization](https://github.com/openauthcert)
-([github.com/cazacubogdan](https://github.com/cazacubogdan)) acts as the
-data controller for this website and the badge registry. Reach us through the
+"We" is the **OpenAuthCert Initiative**. Its responsible maintainer
+([github.com/cazacubogdan](https://github.com/cazacubogdan)), who administers
+the [openauthcert GitHub organization](https://github.com/openauthcert), acts
+as the data controller for this website and the badge registry. Reach us through the
 [contact channels](/contact); for private matters, use GitHub's security advisory
 reporting linked there.
 
@@ -77,8 +77,7 @@ Where the GDPR applies to you, you have the right to access, rectify, erase and
 receive personal data concerning you, to object to or restrict its processing, and
 to lodge a complaint with a supervisory authority. The limited personal data that
 appears in the public registry and its Git history (GitHub usernames on commits and
-reviewer notes, and any commit author details contributors choose to expose in Git
-history) is processed on the basis of our legitimate interest in operating a
+reviewer notes, and any commit author details contributors choose to expose) is processed on the basis of our legitimate interest in operating a
 transparent, auditable certification registry (Art. 6(1)(f) GDPR). To exercise any
 right, open a GitHub issue ([contact](/contact)); we respond without undue delay.
 

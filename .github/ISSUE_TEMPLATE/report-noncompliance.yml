@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for keeping the registry honest. This report is public; maintainers
-        verify every confirmed regression and revoke if needed.
+        verify every report and revoke confirmed regressions.
   - type: input
     id: badge
     attributes:

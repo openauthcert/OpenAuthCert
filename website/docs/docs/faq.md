@@ -58,7 +58,7 @@ revokes anyone. Details in [governance](/docs/governance#staying-certified).
 <details class="faq">
 <summary>What's the <code>acme-cloud</code> badge in the registry?</summary>
 
-A fictional, clearly-labeled **example** that documents the badge format end
+A fictional, clearly labeled **example** that documents the badge format end
 to end (it is signed with the real key, so the [verify form](/verify) works on
 it). It is not a real certification and its vendor does not exist.
 
@@ -97,7 +97,7 @@ request.
 <summary>Can I dispute a revocation or denial?</summary>
 
 Yes. Open a [dispute issue](/contact) — where the badge declares live
-`checks`, the probe re-runs in the open; the target first response is 14
+`checks`, the probe re-runs in the open; the target for a first response is 14
 days. Appeals are decided by the same maintainer who made the original
 decision (there is no separate body); what keeps that honest is that both
 happen in public, against published evidence, with the full record in Git —

@@ -17,7 +17,7 @@
  * never costs validity time; lapsing into grace never grants extra time) and
  * leaves `issued_at` — the original review date — untouched.
  */
-import { type Badge, type BadgeType } from "@openauthcert/core";
+import { eligibilityErrors, type Badge, type BadgeType } from "@openauthcert/core";
 import { walkRegistry } from "./registry.js";
 import type { ProbeState } from "./probe.js";
 
@@ -104,6 +104,14 @@ export function renewCandidates(
     // never auto-renew, and an unsigned badge has nothing to extend.
     if (badge.status !== "certified" || !badge.digital_signature) continue;
     if (!allClaimsProbeCovered(badge)) continue;
+    // Certification-boundary metadata is a hard prerequisite for UNATTENDED
+    // renewal: a badge whose claims lack reviewed implementations entries
+    // (pre-boundary grandfathered ones included) must renew through a human
+    // review, where it picks the metadata up — otherwise auto-renewal would
+    // perpetuate the grandfathering forever.
+    if (eligibilityErrors(badge, { requireImplementations: true }).length > 0) {
+      continue;
+    }
     if (!badge.expires_at) continue;
     const expires = Date.parse(badge.expires_at);
     if (Number.isNaN(expires)) continue;

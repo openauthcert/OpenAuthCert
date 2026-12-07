@@ -144,6 +144,16 @@ function cmdSign(positionals: string[], values: Record<string, unknown>): void {
   // Validate the body with a placeholder signature; the real one is set below.
   const errors = schemaErrors({ ...badge, digital_signature: "AA==" });
   if (errors.length) fail(`badge fails schema:\n  ${errors.join("\n  ")}`);
+  // Never produce a signature the registry would reject: a badge whose
+  // issued_at falls under the boundary-metadata requirement must carry its
+  // implementations entries BEFORE signing (re-signing grandfathered badges,
+  // e.g. key rotation, keeps the original issued_at and stays unaffected).
+  const eligibility = eligibilityErrors(badge, {
+    requireImplementations: requiresImplementations(badge),
+  });
+  if (eligibility.length) {
+    fail(`badge fails the certification boundary:\n  ${eligibility.join("\n  ")}`);
+  }
   const priv = privateKeyFromB64(resolveValue(seed));
   badge.digital_signature = signBadge(badge, priv);
   writeBadge(badgePath, badge);

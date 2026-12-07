@@ -13,6 +13,7 @@ specific `vendor/application/version` offers the identity capabilities named in
 its `badge_types` in the product's free tier. It is **not**:
 
 - a security audit or code review of the product;
+- accredited conformity assessment or protocol conformance certification;
 - an endorsement of the product's overall quality, fitness or support;
 - a guarantee about any version, tier or time other than the one certified.
 

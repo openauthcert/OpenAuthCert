@@ -16,8 +16,7 @@ everything this website does with data.
 ([github.com/cazacubogdan](https://github.com/cazacubogdan)), who administers
 the [openauthcert GitHub organization](https://github.com/openauthcert), acts
 as the data controller for this website and the badge registry. Reach us through the
-[contact channels](/contact); for private matters, use GitHub's security advisory
-reporting linked there.
+[contact channels](/contact); for vulnerabilities, use GitHub's security advisory reporting; for other sensitive matters, request an agreed private channel without disclosing sensitive details publicly.
 
 ## The short version
 
@@ -47,8 +46,7 @@ This website hosts no contact form and transmits nothing you type. All contact â
 questions, compliance reports, applications, private security reports â€” happens
 **on GitHub** ([how and where](/contact)), under
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
-and terms. Issue threads are public by design; the only private channel is GitHub's
-security advisory reporting. We never ask applicants or reporters for personal email
+and terms. Issue threads are public by design; security advisory reporting is reserved for vulnerabilities. For other sensitive matters, request an agreed private channel without publishing personal information. We never ask applicants or reporters for personal email
 addresses; a vendor entry may list the vendor's own published business contact, which
 the vendor chooses to make public.
 
@@ -78,8 +76,7 @@ receive personal data concerning you, to object to or restrict its processing, a
 to lodge a complaint with a supervisory authority. The limited personal data that
 appears in the public registry and its Git history (GitHub usernames on commits and
 reviewer notes, and any commit author details contributors choose to expose) is processed on the basis of our legitimate interest in operating a
-transparent, auditable certification registry (Art. 6(1)(f) GDPR). To exercise any
-right, open a GitHub issue ([contact](/contact)); we respond without undue delay.
+transparent, auditable certification registry (Art. 6(1)(f) GDPR). To exercise a right, request an agreed private contact channel through [contact](/contact) without posting personal data or details of the request publicly. We respond without undue delay.
 
 ## Changes
 

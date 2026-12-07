@@ -12,7 +12,7 @@ essentials — LDAP, OIDC, SAML — are certified to ship **in the free tier**.
 
 The Initiative is currently [one volunteer maintainer](https://docs.openauthcert.org/docs/governance#who-runs-this)
 plus the automation in the repository — vendor-neutral by process, not by committee:
-every decision is a signed, public, verifiable artifact. Everything it does —
+signed badge records are publicly verifiable; administrative decisions are documented under the [approved governance policy](https://docs.openauthcert.org/governance/GOVERNANCE). Certification lifecycle operations —
 [reviews](/apply), [signing](https://docs.openauthcert.org/docs/governance), [revocations](https://docs.openauthcert.org/docs/governance#revocation-triggers),
 even its [key rotations](https://docs.openauthcert.org/docs/trust#trust-root-history) — happens in a public Git
 repository, as reviewable commits. No accounts, no fees, no paywall of our own.

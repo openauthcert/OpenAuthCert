@@ -6,7 +6,7 @@
 
 ## Who signs
 
-Applicants **submit** badge payloads and evidence; the Initiative's **maintainers** review and sign with the Initiative key. Vendors never hold the signing key.
+Applicants **submit** badge payloads and evidence; the Initiative's **maintainers** review and sign with the Initiative's key. Vendors never hold the signing key.
 
 ## Canonicalization (the signing contract)
 
@@ -18,17 +18,17 @@ A badge's signature covers the badge object with `digital_signature` removed, se
 4. Compact separators (no whitespace).
 5. The resulting string encoded as UTF-8 bytes.
 
-The same implementation (`@openauthcert/core` → `canonicalize`) runs in Node and the browser, so signatures verify identically in the CLI, the server, CI and the website's verify form.
+The same implementation (`@openauthcert/core` → `canonicalize`) runs in Node and the browser, so signatures verify identically in the CLI, CI and the website's verify form.
 
 ## Keys
 
-- Private: canonically a raw 32-byte Ed25519 seed, base64-encoded (Node builds a key object by wrapping the seed in the fixed RFC 8410 PKCS8 prefix); the tooling equally accepts a PKCS#8 DER key as base64, or the PKCS#8 PEM pasted as-is.
+- Private: canonically a raw 32-byte Ed25519 seed, base64-encoded (Node builds a key object by wrapping the seed in the fixed RFC 8410 PKCS#8 prefix); the tooling equally accepts a PKCS#8 DER key as base64, or the PKCS#8 PEM pasted as-is.
 - Public: SPKI PEM (`public.pem`), importable by `node:crypto` and the Web Crypto API alike.
 
 ## Lifecycle
 
 - `expires_at` is required and signed; a `certified` badge past it reads as **expired** without re-signing (like a TLS certificate). Default validity: **12 months**.
 - Revocation is explicit: `status: "revoked"` + `revoked_at`, re-signed by the Initiative.
-- A nightly probe re-tests each certified badge's `checks` endpoints; **7 consecutive failures** (a full week) open an automatic revocation PR.
+- A nightly probe re-tests each certified badge's `checks` endpoints; **seven consecutive failures** (a full week) open an automatic revocation PR.
 
 Schema changes must preserve backward verification or bump the schema version.

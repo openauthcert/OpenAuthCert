@@ -68,7 +68,7 @@ exists to catch. Paste it above and watch it fail.
 5. If the signature holds, the **lifecycle** is evaluated too: a certified badge past
    its `expires_at` reports as *expired*; a revoked badge reports as *revoked*.
 
-A valid signature proves authenticity of the document — the lifecycle check reads the
+A valid signature proves the authenticity of the document — the lifecycle check reads the
 status *inside* it. The [registry](/registry) is authoritative for current status: a
 revoked badge's pre-revocation copy still verifies cryptographically, which is why the
 verifier cross-checks the registry entry. Both matter; see the

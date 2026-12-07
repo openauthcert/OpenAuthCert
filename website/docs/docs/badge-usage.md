@@ -33,7 +33,7 @@ Initiative. Displaying them is welcome — that's the point — under these term
    state or imply that OpenAuthCert certified any capability, edition or
    version not named in your badge — an OIDC-only badge is not "certified
    SSO support".
-5. **Frozen marketing claims.** Do not use "certified" screenshots or static
+5. **No frozen marketing claims.** Do not use "certified" screenshots or static
    badge images in marketing materials, slide decks or listings where the live
    status cannot follow. State the certification in words instead ("OpenAuthCert
    certified as of DATE — current status at openauthcert.org/registry").

@@ -95,7 +95,7 @@ tracking.
   - [Evidence vs checks](/apply#_2-prepare-the-badge-json) — what reviewers weigh vs
     what the probe re-tests nightly.
   - [Keeping your certification](/apply#keeping-your-certification) — automatic
-    renewal for probe-backed badges, manual renewal for the rest.
+    renewal for probe-backed badges, review renewal for the rest.
   - [Show your badge](/apply#show-your-badge) — embed snippets, the white variant,
     the click-to-registry widget.
 - **[Governance](/docs/governance)** — who decides what, in the open:

@@ -1,6 +1,6 @@
 ---
 layout: home
-title: OpenAuthCert — certified free & open SSO (OIDC, SAML, LDAP)
+title: OpenAuthCert — certified free & open SSO (LDAP, OIDC, SAML)
 titleTemplate: false
 description: OpenAuthCert certifies that software products offer free, paywall-free open-identity support — LDAP, OIDC, SAML — with Ed25519-signed, publicly verifiable badges.
 
@@ -31,7 +31,7 @@ features:
     details: Each badge attests that the named identity capabilities — LDAP, OIDC, SAML — ship in the product's free tier. No "SSO tax", no enterprise paywall — and a badge never claims more than was certified.
   - icon: 📡
     title: Continuously re-checked
-    details: A nightly probe re-tests every declared endpoint of certified badges. Seven consecutive failures — a full week — raise an automatic, publicly-reviewed revocation, so probe-backed badges can't quietly go stale.
+    details: A nightly probe re-tests every declared endpoint of certified badges. Seven consecutive failures — a full week — raise an automatic, publicly reviewed revocation, so probe-backed badges can't quietly go stale.
   - icon: 🏛️
     title: Open governance
     details: The registry is a public Git repository. Every issuance, renewal and revocation is a reviewable commit carrying the re-signed, Ed25519-verified badge.
@@ -58,8 +58,8 @@ const latest = getAllBadges()
 </div>
 
 Browse, search and filter everything in the [registry](/registry) — and certified
-vendors get copy-paste [embed snippets](/apply#show-your-badge) whose live badge
-flips to *expired* or *revoked* on its own.
+vendors get copy-paste [embed snippets](/apply#show-your-badge) — the live badge
+image they render flips to *expired* or *revoked* on its own.
 
 <style>
 .home-latest {

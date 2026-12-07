@@ -12,7 +12,7 @@ data.
 - `vendor-registry/vendors.json` — the vendor directory: a top-level
   `version` date (maintained by tooling — applicants leave it unchanged)
   and the `vendors` array. Entry fields: `id` (matches the registry path
-  segment), `name`, `website` (https — required for the domain challenge),
+  segment), `name`, `website` (`https://` — required for the domain challenge),
   optional `contact` (a published business address only, never personal),
   and `example: true` only for documentation examples (never set it
   yourself).

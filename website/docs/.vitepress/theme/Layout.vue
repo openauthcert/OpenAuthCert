@@ -1,9 +1,24 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
-import { withBase } from 'vitepress'
+import { withBase, useRoute } from 'vitepress'
+import { watch, onMounted } from 'vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const { Layout } = DefaultTheme
+const route = useRoute()
+const legacyPaths = new Set(["faq","spec","review-criteria","operations","governance","trust","badge-usage"])
+function redirectLegacyDocs() {
+  const path = route.path.replace(/\.html$/, '').replace(/\/$/, '')
+  if (path === '/docs' || path === '/docs/index') {
+    window.location.replace('https://docs.openauthcert.org/docs/' + window.location.search + window.location.hash)
+  } else if (path.startsWith('/docs/') && legacyPaths.has(path.slice(6))) {
+    window.location.replace('https://docs.openauthcert.org' + path + window.location.search + window.location.hash)
+  }
+}
+onMounted(() => {
+  redirectLegacyDocs()
+  watch(() => route.path, redirectLegacyDocs)
+})
 </script>
 
 <template>
@@ -20,7 +35,7 @@ const { Layout } = DefaultTheme
         <p class="oac-notfound__links">
           <a class="oac-btn" :href="withBase('/')">Home</a>
           <a class="oac-btn secondary" :href="withBase('/registry')">Browse the registry</a>
-          <a class="oac-btn secondary" :href="withBase('/docs/')">Documentation</a>
+          <a class="oac-btn secondary" href="https://docs.openauthcert.org/">Documentation</a>
         </p>
       </div>
     </template>

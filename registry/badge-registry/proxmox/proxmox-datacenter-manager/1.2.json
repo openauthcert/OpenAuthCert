@@ -14,7 +14,15 @@
     "https://pdm.proxmox.com/docs/roadmap.html"
   ],
   "notes": "Community submission. LDAP and OIDC relying-party realms documented. Free-tier entitlement and functional verification on an unsubscribed installation remain pending. No public authentication endpoint asserted.",
-  "digital_signature": "X7ahDyDt4FOtGV/fOmVqx57cSPaqYzM5Kr0BJiTtNGU0gI1Bc7Nqs7pLboMvR9e3EXNwlxyqco0fM+TTHx6MBw==",
+  "digital_signature": "9RSqL4+s1THodNEX+rplD8MS8pyfLahxyMILGi2WqL8dVO8571NxgpBP91+J4wVN95n+Jp4d9Lj3TVCtW2gcBg==",
   "issued_at": "2026-12-06T19:23:53Z",
-  "expires_at": "2027-12-06T19:23:53Z"
+  "expires_at": "2027-12-06T19:23:53Z",
+  "implementations": {
+    "free-ldap-support": {
+      "model": "native"
+    },
+    "free-oidc-support": {
+      "model": "native"
+    }
+  }
 }

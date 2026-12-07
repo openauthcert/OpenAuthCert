@@ -36,7 +36,7 @@ Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0*
 | `website/` | VitePress site: docs, searchable registry, in-browser verifier, embeddable live status badges, contact + privacy pages. |
 | `.github/workflows/` | CI, registry validation, the required `registry-gate` check that keeps unsigned-badge PRs red (applications never merge directly), Pages deploy (nightly), nightly compliance probe with 7-strike auto-revocation, one-click certification signing (`sign-badge`), application auto-close after the certification PR merges (`close-application`), recovery signing for a pending badge merged by mistake (`recover-pending`), weekly probe-backed auto-renewal (`renew-badges`), one-click key rotation with automatic registry re-signing (`rotate-key`), manual revocation. |
 
-Toolchain: **Node 22**, **pnpm** (versions shared via `catalog:` in `pnpm-workspace.yaml`), TypeScript 6, vitest 5. The engine packages carry their own `vite` so vitest 5 coexists with VitePress's vite 5. TypeScript 7 is deliberately deferred.
+Toolchain: **Node 22**, **pnpm** (versions shared via `catalog:` in `pnpm-workspace.yaml`), TypeScript 6, Vitest 5. The engine packages carry their own `vite` so Vitest 5 coexists with VitePress's Vite 5. TypeScript 7 is deliberately deferred.
 
 ## Quick start
 
@@ -75,7 +75,7 @@ make probe
 1. **Signatures** — Ed25519 over canonical JSON (sorted keys, raw UTF-8, `digital_signature` excluded). The same `canonicalize` runs in Node and the browser, so a badge verifies identically in the CLI, CI and the website.
 2. **Expiry** — `expires_at` is signed and required; a certified badge past it reads as **expired** everywhere, with no re-signing (like TLS). Default window: 12 months.
 3. **Nightly probe** — `probe-compliance.yml` re-tests each certified badge's `checks` endpoints (OIDC discovery, SAML metadata, LDAP TCP, docs paywall scan). Evidence + the per-badge failure counter are appended to the `evidence-data` branch (append-only — never force-pushed).
-4. **7-strike auto-revocation** — a badge failing **seven consecutive runs** (a full week) is re-signed as revoked by the gated auto-revoke job (human approval of the `OpenAuthCert-signing` environment), and a public revocation PR is opened which a maintainer reviews and merges — revocations never auto-merge. One outage never revokes anyone; a pending revocation is re-raised nightly until it lands, deduped against open PRs.
+4. **7-strike auto-revocation** — a badge failing **seven consecutive runs** (a full week) is re-signed as revoked by the gated auto-revoke job (human approval of the `OpenAuthCert-signing` environment), and a public revocation PR is opened, which a maintainer reviews and merges — revocations never auto-merge. One outage never revokes anyone; a pending revocation is re-raised nightly until it lands, deduped against open PRs.
 5. **Probe-backed auto-renewal** — `renew-badges.yml` (weekly) re-signs a certified badge for another 12 months only when **every** certified claim is probe-coverable (`free-sso-idp` via OIDC discovery, `free-saml-support` via SP metadata), its probe record is clean and fresh (≤ 72 h), the expiry is approaching, and the badge already carries its per-claim `implementations` metadata — a pre-boundary badge never renews unattended; it goes through one review renewal, where it picks the metadata up. Badges carrying any review-verified claim (`free-oidc-support`, `free-ldap-support`, `multi-idp-ready`) renew through a manual review PR.
 6. **Live embeds** — status SVGs under `/badges/…` are regenerated on every deploy and nightly; the `embed.js` widget links them to the vendor's registry entry. A stale "certified" image cannot linger.
 
@@ -100,7 +100,7 @@ The **public** key is committed at `specs/badge-spec/public.pem` and served at `
 ### Repository settings (one-time)
 
 1. **Settings → General → Allow auto-merge** — required for the certify (`sign-badge`), renew and rotate PRs. Revocation PRs never auto-merge; a maintainer reviews and merges them.
-2. **Branch protection on `main`** — import `.github/rulesets/main.json` (Settings → Rules → Rulesets → Import). It requires the status checks by their job names, `build-test`, `validate` and `registry-gate` (the check that makes unsigned applications unmergeable), and enables *"Require branches to be up to date before merging"* (prevents overlapping-merge lockfile corruption freezing CI).
+2. **Branch protection on `main`** — import `.github/rulesets/main.json` (Settings → Rules → Rulesets → Import). It requires the status checks by their job names, `build-test`, `validate` and `registry-gate` (the check that makes unsigned applications unmergeable), and enables *"Require branches to be up to date before merging"* (prevents overlapping-merge lockfile corruption from freezing CI).
 3. **Enable private vulnerability reporting** (Settings → Code security) so the security contact link on the website's contact page works. All other contact runs through the issue forms in `.github/ISSUE_TEMPLATE/` — no third-party form processor.
 
 ### Signing an application (maintainers)

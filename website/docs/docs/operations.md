@@ -95,7 +95,7 @@ this *after* your review, and compare against what you reviewed.
 
 ## Dispatching `sign-badge`
 
-Actions → **sign-badge** → *Run workflow*, with:
+Actions → **`sign-badge`** → *Run workflow*, with:
 
 | Input | Value |
 |---|---|
@@ -182,7 +182,7 @@ approval, domain challenge, the certification-boundary **eligibility gate**
 (per-claim `implementations` + evidence; recovery is not a path around the
 boundary), and the signing-key check — and delivers the signed badge through a
 certification PR. Never hand-edit the registry to "fix" a badge: an unsigned or
-locally-signed edit fails validation, and a change outside the workflows leaves
+locally signed edit fails validation, and a change outside the workflows leaves
 no ledger entry.
 
 ## Parallel signings and `certify-sync`

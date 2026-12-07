@@ -21,7 +21,7 @@ A claimed capability counts as **free** when all of these hold:
   treated as a demo, not a free tier, unless the review notes justify
   otherwise in writing.
 - "Free for now" counts — certification is a point-in-time attestation, the
-  badge expires in 12 months, and the probe + revocation process exist
+  badge expires in 12 months, and the probe + revocation process exists
   precisely for tiers that later regress.
 
 ## The certification boundary
@@ -66,7 +66,7 @@ declared edition and exact version:
 5. The product implements the correct protocol role for the badge type.
 6. The evidence actually covers the declared edition and version.
 
-Public endpoint availability, a green CI run, or generic protocol
+Public endpoint availability, a green CI run and generic protocol
 documentation are each **insufficient on their own** — none of them answers
 points 2–4.
 
@@ -90,7 +90,7 @@ claim met the boundary.
   reproducible: a demo tenant, a setup guide that can be followed, or a
   configuration walkthrough.
 - **Review-verified claims get more scrutiny, not less.** OIDC (RP role),
-  LDAP and Multi-IdP claims are never machine-vouched ([why](/docs/spec#badge-types)),
+  LDAP and multi-IdP claims are never machine-vouched ([why](/docs/spec#badge-types)),
   so for these the review notes must say what was actually looked at.
 - Declared `checks` endpoints must belong to the product being certified —
   a discovery document or metadata URL that merely points at someone else's

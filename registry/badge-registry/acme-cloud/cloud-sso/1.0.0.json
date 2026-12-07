@@ -14,6 +14,14 @@
     "https://openauthcert.org/docs/spec"
   ],
   "notes": "Example badge used in documentation. acme-cloud is a fictional vendor (.test domains per RFC 6761); this entry demonstrates the format and is not a real certification.",
-  "digital_signature": "A5KPTzmFBjfFvWXZBqDOgGgS0tIsFS7oyTP7g0v4LVVRsD8OL+oLAv2/9jy2zjmidJSn7ccmAel1LjE+4gBFCQ==",
-  "spec_version": "2"
+  "digital_signature": "Yqh1/sat6twuVSJ24mFaR9TA5MW5daxg+nyv3N6j1WGUp0uUbcXPnU8J5Kj87UYXQCmIiwWq99tYKL8vunUOAQ==",
+  "spec_version": "2",
+  "implementations": {
+    "free-oidc-support": {
+      "model": "native"
+    },
+    "free-saml-support": {
+      "model": "native"
+    }
+  }
 }

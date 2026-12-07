@@ -21,7 +21,21 @@
     "https://www.keycloak.org/securing-apps/oidc-layers"
   ],
   "notes": "Community submission for upstream self-hosted Keycloak, not Red Hat commercial distributions. Documentation supports SSO IdP, LDAP/AD federation, external OIDC and SAML identity brokering, and multiple configured IdPs. Functional verification and version-pinned license review pending. No authorized public realm or broker SP metadata endpoint has been established; live checks omitted rather than using unrelated third-party endpoints.",
-  "digital_signature": "/VYDx82r1MzZNljlL/EE4/PpUoxti3ccBiBGXBx7EAQ4zmsfFjWnzIN8TpejjL6GMUAAl2D8/ZVrA7LGe+3aBg==",
+  "digital_signature": "ucFMp6Z0u5tNWpDSnWaRKF7je3yLd+zH2DzIaRdYHlaDXlqYjWuxZNJrQpYSmykSioWmNNEEeI4WnjHm2UCoBg==",
   "issued_at": "2026-12-06T19:24:06Z",
-  "expires_at": "2027-12-06T19:24:06Z"
+  "expires_at": "2027-12-06T19:24:06Z",
+  "implementations": {
+    "free-sso-idp": {
+      "model": "native"
+    },
+    "free-ldap-support": {
+      "model": "native"
+    },
+    "free-oidc-support": {
+      "model": "native"
+    },
+    "free-saml-support": {
+      "model": "native"
+    }
+  }
 }

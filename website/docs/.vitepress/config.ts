@@ -89,7 +89,7 @@ export default defineConfig({
           { text: 'Apply for certification', link: '/apply' },
         ],
       },
-      { text: 'Docs', link: '/docs/', activeMatch: '/docs/' },
+      { text: 'Docs', link: 'https://docs.openauthcert.org/' },
       { text: 'Contact', link: '/contact' },
       {
         text: 'More',

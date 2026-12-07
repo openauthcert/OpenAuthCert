@@ -25,6 +25,8 @@ Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0*
 
 ---
 
+Canonical public documentation is maintained in the [documentation repository](https://github.com/openauthcert/docs.openauthcert.org).
+
 ## Monorepo layout
 
 | Path | What it is |
@@ -33,7 +35,7 @@ Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0*
 | `packages/cli` | `@openauthcert/cli` — the `oac` tool: `keygen`, `sign`, `verify`, `validate`, `revoke`, `probe`. |
 | `registry/` | The public registry: `badge-registry/<vendor>/<application>/<version>.json` (signed badges), `vendor-registry/vendors.json`, `evidence/` (probe output; history lives on the `evidence-data` branch). |
 | `specs/badge-spec/` | `schema-v2.json` (single schema source), `public.pem` (single public-key source), archived v1 schema. |
-| `website/` | VitePress site: docs, searchable registry, in-browser verifier, embeddable live status badges, contact + privacy pages. |
+| `website/` | VitePress site: legacy documentation redirects, searchable registry, in-browser verifier, embeddable live status badges, contact + privacy pages. |
 | `.github/workflows/` | CI, registry validation, the required `registry-gate` check that keeps unsigned-badge PRs red (applications never merge directly), Pages deploy (nightly), nightly compliance probe with 7-strike auto-revocation, one-click certification signing (`sign-badge`), application auto-close after the certification PR merges (`close-application`), recovery signing for a pending badge merged by mistake (`recover-pending`), weekly probe-backed auto-renewal (`renew-badges`), one-click key rotation with automatic registry re-signing (`rotate-key`), manual revocation. |
 
 Toolchain: **Node 22**, **pnpm** (versions shared via `catalog:` in `pnpm-workspace.yaml`), TypeScript 6, Vitest 5. The engine packages carry their own `vite` so Vitest 5 coexists with VitePress's Vite 5. TypeScript 7 is deliberately deferred.
@@ -85,7 +87,7 @@ make probe
 
 | Secret | Used by | Purpose |
 |---|---|---|
-| `OAC_PRIVATE_KEY_B64` | `sign-badge`, `renew-badges`, `rotate-key`, `probe-compliance` (auto-revoke job), `revoke-on-fail` | Ed25519 private key — the base64 of the raw 32-byte seed, the base64 of a PKCS#8 DER key, or the PKCS#8 PEM pasted as-is; before signing, the workflows verify the derived public key matches `specs/badge-spec/public.pem` and refuse otherwise — **the trust root**. Without it, automated revocation/renewal log a warning and skip signing. Every job that holds it declares `environment: OpenAuthCert-signing`: create that Environment (Settings → Environments → `OpenAuthCert-signing`), add **required reviewers**, restrict its deployment branches to `main`, and store this secret **in the environment**, so every signing run waits for an explicit human approval. The nightly probe itself runs ungated — only its auto-revoke job is bound to `OpenAuthCert-signing`. Keep one offline, encrypted escrow copy with a second custodian. |
+| `OAC_PRIVATE_KEY_B64` | `sign-badge`, `renew-badges`, `rotate-key`, `probe-compliance` (auto-revoke job), `revoke-on-fail` | Ed25519 private key — the base64 of the raw 32-byte seed, the base64 of a PKCS#8 DER key, or the PKCS#8 PEM pasted as-is; before signing, the workflows verify the derived public key matches `specs/badge-spec/public.pem` and refuse otherwise — **the trust root**. Without it, automated revocation/renewal log a warning and skip signing. Every job that holds it declares `environment: OpenAuthCert-signing`: create that Environment (Settings → Environments → `OpenAuthCert-signing`), add **required reviewers**, restrict its deployment branches to `main`, and store this secret **in the environment**, so every signing run waits for an explicit human approval. The nightly probe itself runs ungated — only its auto-revoke job is bound to `OpenAuthCert-signing`. Independent encrypted offline escrow with a second custodian is a planned control; confirm implementation separately. |
 | `OAC_BOT_TOKEN` | every PR-opening workflow | Fine-scoped PAT (contents+PRs on this repo), effectively **required**: the signing workflows (`sign-badge`, `recover-pending`, `renew-badges`, auto-revoke, `revoke-on-fail`) refuse to start without it, because GitHub does not run `pull_request` CI on PRs opened with the default `github.token` — a certification PR opened that way could never pass its required checks and merge. |
 
 Set the seed (from `make keygen`, or the handover at the v2 launch) in the

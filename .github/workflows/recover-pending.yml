@@ -129,6 +129,9 @@ jobs:
           git checkout -B "$branch"
 
           ( umask 077; printf '%s' "$OAC_PRIVATE_KEY_B64" > "$RUNNER_TEMP/seed.b64" )
+          # Trust-root check BEFORE anything is signed: the secret must derive
+          # the committed public key, or the run stops with a clear error.
+          SEED_FILE="$RUNNER_TEMP/seed.b64" node scripts/check-signing-key.mjs
           now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           # The same certify rewrite sign-badge uses. The path reaches node
           # ONLY via env — inputs are untrusted.

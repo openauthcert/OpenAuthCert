@@ -22,7 +22,7 @@ The same implementation (`@openauthcert/core` → `canonicalize`) runs in Node a
 
 ## Keys
 
-- Private: a raw 32-byte Ed25519 seed, base64-encoded. Node builds a key object by wrapping the seed in the fixed RFC 8410 PKCS8 prefix.
+- Private: canonically a raw 32-byte Ed25519 seed, base64-encoded (Node builds a key object by wrapping the seed in the fixed RFC 8410 PKCS8 prefix); the tooling equally accepts a PKCS#8 DER key as base64, or the PKCS#8 PEM pasted as-is.
 - Public: SPKI PEM (`public.pem`), importable by `node:crypto` and the Web Crypto API alike.
 
 ## Lifecycle

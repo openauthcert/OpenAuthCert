@@ -47,7 +47,7 @@ const latest = getAllBadges()
 
 ## How it works
 
-1. **A vendor applies** with evidence that LDAP, OIDC or SAML support is available in the product's free tier → [application process](/apply).
+1. **A vendor — or a community member, from public evidence — applies** with proof that LDAP, OIDC or SAML support is available in the product's free tier → [application process](/apply).
 2. **Maintainers review; GitHub Actions signs.** Approved badges are signed with the Initiative's Ed25519 key — which never leaves the repository's secret store — and merged into the [public registry](/registry).
 3. **Everyone can verify.** Badges carry a 12-month validity window, are [verifiable anywhere](/verify), and — where live `checks` are declared — are re-probed nightly. Expiry and revocation propagate automatically, including to badges embedded on vendor sites.
 

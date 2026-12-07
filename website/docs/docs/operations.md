@@ -174,13 +174,29 @@ unsigned `pending` badge. Run the **`recover-pending`** workflow
 
 - `badge_path` — the merged badge file's path under `registry/badge-registry/`;
 - the **original application PR number** — so the review ledger and the closure
-  comment attach to the real application.
+  comment attach to the real application;
+- `skip_domain_check` — same meaning and caution as on `sign-badge`.
 
 It signs the badge through the same protections as `sign-badge` — environment
-approval, domain challenge, key check — and delivers the signed badge through a
+approval, domain challenge, the certification-boundary **eligibility gate**
+(per-claim `implementations` + evidence; recovery is not a path around the
+boundary), and the signing-key check — and delivers the signed badge through a
 certification PR. Never hand-edit the registry to "fix" a badge: an unsigned or
 locally-signed edit fails validation, and a change outside the workflows leaves
 no ledger entry.
+
+## Parallel signings and `certify-sync`
+
+Signing runs are **queued, never parallel** (concurrency group
+`certify-publish`), so two approvals cannot race each other. The remaining race
+is between open certification PRs: when one merges, the others fall behind
+`main` on the two append-only files (`registry/review-ledger.jsonl`,
+`vendors.json`). The `certify-sync` workflow heals this automatically on every
+registry push to `main`: it merges `main` into each open `certify/*` PR,
+union-resolves exactly those two files, re-validates, and pushes so auto-merge
+cascades. Nothing to do — unless a certification PR shows a conflict **outside**
+those two files: then close it and re-dispatch `sign-badge` for its application;
+never resolve a certify PR by hand.
 
 ## The signing key
 
@@ -220,11 +236,14 @@ Never print, echo or log the secret while investigating — compare derived
 ## Renewing and revoking manually
 
 - **Renewal** is automatic only when every certified claim is probe-coverable
-  (`free-sso-idp`, `free-saml-support`) and the probe record is clean — the
-  weekly `renew-badges` run handles those. A badge carrying any review-verified
-  claim (`free-oidc-support`, `free-ldap-support`, `multi-idp-ready`) renews
-  through a fresh review: the vendor applies again for the new period and the
-  flow above runs unchanged.
+  (`free-sso-idp`, `free-saml-support`), the probe record is clean and **fresh
+  (≤ 72 h)**, and the badge already carries its per-claim `implementations`
+  metadata — a grandfathered badge never renews unattended. The weekly
+  `renew-badges` run handles those, inside a 30-days-before / 30-days-grace
+  window around expiry, extending from the old expiry date. A badge carrying
+  any review-verified claim (`free-oidc-support`, `free-ldap-support`,
+  `multi-idp-ready`) renews through a fresh review: the vendor applies again
+  for the new period and the flow above runs unchanged.
 - **Revocation** — automatic (7-strike) or by maintainer decision
   ([triggers](/docs/governance#revocation-triggers)) — always goes through a
   signing run gated by the same environment, and revocation PRs **never
@@ -248,6 +267,6 @@ the custody model is under [key custody](/docs/governance#key-custody).
 | `PR head is <X>, not the reviewed <Y>` | The applicant pushed after your review. | Re-review the new head in full, then dispatch again with the new SHA ([above](#stale-review-a-push-after-your-review)). |
 | `expected a 32-byte Ed25519 seed, got 48 bytes` | Historical: the secret holds a PKCS#8 DER key and the run used an old workflow version that accepted only the raw seed. Both formats are accepted now. | Re-run the workflow from current `main`; the secret itself is fine. |
 | `signing key does not match the committed public key` | The environment secret is not the key behind `specs/badge-spec/public.pem` — stale after rotation, wrong environment, or a repo-level secret edited instead of the environment one. | Follow [the signing key](#the-signing-key): check which environment secret the job read, finish the rotation or restore from escrow. Never print the key. |
-| A required check never reports on a bot-opened PR, so it cannot merge | The PR was opened with the default `github.token`, which never triggers `pull_request` CI. | Configure `OAC_BOT_TOKEN` (fine-scoped PAT, contents + PRs) so bot PRs get real CI. |
+| A required check never reports on a bot-opened PR, so it cannot merge | A push or PR was made with the default `github.token`, which never triggers `pull_request` CI. The signing workflows refuse to start without `OAC_BOT_TOKEN`, so for them this is caught up front; `certify-sync`'s fallback pushes can still hit it. | Configure `OAC_BOT_TOKEN` (fine-scoped PAT, contents + PRs) so bot PRs and pushes get real CI. |
 | `could not enable auto-merge` warning; certification PR sits open | *Allow auto-merge* is disabled in the repository settings. | Settings → General → *Allow auto-merge*; then enable auto-merge on the open PR by hand. |
 | The *Run workflow* button is missing for a dispatchable workflow | The workflow YAML on `main` is malformed — GitHub cannot parse it, so the dispatch UI disappears. | Validate and fix the YAML on `main` (the Actions tab shows the parse error on the workflow's page). |

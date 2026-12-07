@@ -29,13 +29,25 @@ const TYPE_LABELS: Record<string, string> = {
 }
 const typeClaims = computed(() => {
   const checks = props.badge.checks ?? {}
+  const impls = props.badge.implementations ?? {}
   return (props.badge.badge_types ?? []).map((t) => {
     let probe = false
     if (t === 'free-sso-idp') probe = !!checks.oidc_discovery
     if (t === 'free-saml-support') probe = !!checks.saml_metadata
     // free-oidc-support / free-ldap-support / multi-idp-ready:
     // review-verified by policy.
-    return { type: t, label: TYPE_LABELS[t] ?? t, probe }
+    // Implementation model (certification boundary): part of what was
+    // certified, so the card shows it. Absent on badges issued before
+    // 2026-12-07 (they pick it up at their next review).
+    const impl = (impls as Record<string, { model: string; activation_required?: boolean }>)[t]
+    return {
+      type: t,
+      label: TYPE_LABELS[t] ?? t,
+      probe,
+      impl: impl
+        ? impl.model + (impl.activation_required ? ' · activation required' : '')
+        : undefined,
+    }
   })
 })
 
@@ -121,6 +133,11 @@ function formatDate(value: string): string {
           >
             {{ c.label }}
             <small>{{ c.probe ? 'probe · nightly' : 'review-verified' }}</small>
+            <small
+              v-if="c.impl"
+              class="impl"
+              :title="'How the product provides this capability: implemented natively, or as a first-party module bundled with the standard free distribution (administrative activation is not installation).'"
+            >{{ c.impl }}</small>
           </span>
         </p>
       </div>
@@ -392,11 +409,18 @@ function formatDate(value: string): string {
   font-weight: 400;
   color: var(--vp-c-text-2);
   font-size: 0.68rem;
+  white-space: nowrap;
 }
 .badge-card__claim.probe {
   border-color: color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent);
 }
 .badge-card__claim.probe small {
   color: var(--vp-c-brand-1);
+}
+.badge-card__claim small.impl {
+  color: var(--vp-c-text-2);
+  border-left: 1px solid var(--vp-c-divider);
+  padding-left: 0.35rem;
+  font-style: italic;
 }
 </style>

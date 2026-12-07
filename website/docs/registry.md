@@ -36,7 +36,8 @@ A certification is a point-in-time attestation of free-tier identity support —
 endorsement, security audit or guarantee ([terms](/terms)).
 
 The authoritative, Git-backed list of OpenAuthCert certifications — currently tracking
-**{{ totalBadges }}** badge{{ totalBadges === 1 ? '' : 's' }}. Every entry is an
+**{{ totalBadges }}** badge{{ totalBadges === 1 ? '' : 's' }} (plus the fictional
+documentation example, which the list below includes, clearly labeled). Every entry is an
 Ed25519-signed JSON document you can [verify yourself](/verify). Status is *live*:
 certified badges flip to **expired** when their validity window lapses and to
 **revoked** when compliance fails.

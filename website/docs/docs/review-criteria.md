@@ -120,7 +120,10 @@ in public, against that written reasoning.
 Three real products, assessed **on documentation alone**, to calibrate the
 boundary. These are reference cases for reviewers — *not* authorizations to
 certify: an actual application still pins an exact version, verifies the
-distribution contents and licensing, and goes through the full review.
+distribution contents and licensing, and goes through the full review. (All
+three have since gone through exactly that: real community applications were
+reviewed and certified on 2026-12-07, with claims matching these assessments —
+see their entries in the [registry](/registry).)
 
 **authentik (open source)** — an identity provider whose free distribution
 natively implements the IdP role plus LDAP, OIDC and SAML:

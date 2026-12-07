@@ -42,8 +42,10 @@ binding for `free-ldap-support`.
 
 ## 2. Prepare the badge JSON
 
-Fork the repository on GitHub, create a branch, and add one file at the canonical
-path:
+Fork the repository on GitHub, create a branch, and add one file per
+product/version at the canonical path (one application PR may add **several**
+badge files — e.g. several products from the same vendor; they are reviewed
+together and one certification PR signs them all):
 
 ```
 registry/badge-registry/<vendor>/<application>/<version>.json
@@ -165,8 +167,10 @@ Two different kinds of supporting material — don't mix them up:
 
 ## 3. Add supporting evidence
 
-Link public evidence in `evidence_urls`. Static artifacts (PDFs, captures) can be
-attached to the application PR for reviewers.
+Link public evidence in `evidence_urls`. **This field is required in practice:
+signing is mechanically refused when it is missing or empty.** Static artifacts
+(PDFs, captures) can additionally be attached to the application PR for
+reviewers.
 
 ## 4. Open a pull request
 
@@ -194,6 +198,14 @@ vendor=<your-vendor-id>
 github=<your-github-username>
 ```
 
+The file must answer at exactly that URL with HTTP 200 — **redirects are
+refused** (an apex domain that redirects to `www.` fails; serve the file on the
+very host named in your `vendors.json` `website`). **Keep the file in place
+until your badge is signed**: the signing run re-checks it, and the PR's own
+green check is only advisory. For a vendor already in the directory, the
+website recorded on `main` is authoritative — an application PR cannot
+re-point it.
+
 A red `verify-vendor` check tells reviewers the applicant has not proven they
 represent the vendor; approval won't happen without it (or a documented
 maintainer override for genuine edge cases).
@@ -219,12 +231,21 @@ email address, so nothing private ends up in the public registry.
 Maintainers verify the evidence and discuss **in the PR's comment thread** — that's
 the "discussion": public questions and answers right on your pull request. Update the
 badge JSON based on findings.
+Stuck at any point? Open a
+[help issue](https://github.com/openauthcert/openauthcert/issues/new?template=application-help.yml).
+
+**If the application is denied**, the PR is closed with the reasoning written in
+the thread, and the decision is recorded in the public
+[review ledger](/docs/governance#the-review-ledger) (action `denied`). Nothing
+lands in the registry. You may re-apply at any time with new evidence, and a
+decision you believe is wrong can be [disputed](/docs/governance#disputes-and-appeals).
 
 ## 6. Certification (signing)
 
-On approval, a maintainer triggers the `sign-badge` workflow with your PR number
-and the exact commit they reviewed (so pushing after approval means a fresh
-review). GitHub Actions — using the Initiative's key, which never leaves the
+On approval, a maintainer triggers the `sign-badge` workflow with just your PR
+number; the workflow captures and pins the exact commit under review and signs
+only that (pushing after capture is refused, so a push after approval means a
+fresh review). GitHub Actions — using the Initiative's key, which never leaves the
 repository's secret store, behind one more human approval — flips the badge to
 `certified`, stamps `issued_at` and `expires_at` (+12 months), signs it, and
 opens an auto-merging certification PR. Once that PR merges, your application PR
@@ -235,7 +256,8 @@ is closed automatically. The site redeploys; your badge appears in the
 
 - **Within minutes** — CI reports. `validate-badges` (schema + registry path)
   must be green, and `verify-vendor` too for vendor submissions; push fixes
-  until they are. `registry-gate` stays **red for the whole life of your
+  until they are. You will also see a `ci / build-test` check — that one tests
+  the project's own code, runs on every PR, and is not about your application. `registry-gate` stays **red for the whole life of your
   application** — that is normal, and not yours to fix.
 - **Days** — a maintainer reviews your evidence against the published
   [criteria](/docs/review-criteria) and asks questions publicly in the PR thread.
@@ -272,6 +294,10 @@ The maintainer side of this pipeline is documented step by step in
 - **If it expires anyway** — the badge displays as **expired** everywhere (registry,
   embedded SVG, `/verify`) until renewed; nothing is deleted, and renewal is the same
   process at any later date.
+- **New release of a certified product?** That is a fresh application adding a
+  new `<version>.json` next to the old one — the existing badge stays valid for
+  its own version until it expires. Certify the releases deployers actually
+  pin, not every patch.
 - **Continuous compliance** — the nightly probe re-tests your `checks` endpoints. If
   the certified feature disappears or moves behind a paywall for **7 consecutive probe
   runs**, the badge is re-signed as **revoked** (after a human approval of the signing

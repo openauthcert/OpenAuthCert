@@ -190,6 +190,9 @@ jobs:
           git fetch origin main
           git checkout -B "auto-revoke/${{ github.run_id }}" origin/main
           ( umask 077; printf '%s' "$OAC_PRIVATE_KEY_B64" > "$RUNNER_TEMP/seed.b64" )
+          # Trust-root check BEFORE anything is signed: the secret must derive
+          # the committed public key, or the run stops with a clear error.
+          SEED_FILE="$RUNNER_TEMP/seed.b64" node scripts/check-signing-key.mjs
           while IFS= read -r slug; do
             [ -z "$slug" ] && continue
             path="registry/badge-registry/$slug.json"

@@ -20,6 +20,8 @@ See the full guide: https://openauthcert.org/apply
       a separately installed extension, community plugin, external
       authentication gateway, paid module or trial
       (see the [certification boundary](https://openauthcert.org/docs/spec#certification-boundary)).
+- [ ] `evidence_urls` lists public `https://` evidence for every claim —
+      signing is mechanically refused when it is missing or empty.
 - [ ] Each claim matches the protocol role its badge type certifies
       (OIDC RP for `free-oidc-support`, provider role for `free-sso-idp`,
       SAML SP for `free-saml-support`, directory binding for

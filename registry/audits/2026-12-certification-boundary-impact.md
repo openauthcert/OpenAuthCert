@@ -108,8 +108,10 @@ implementation metadata.
   quarantine-only LDAP binding satisfies `free-ldap-support` and say so in
   `notes`, or (b) drop the LDAP claim for this product. Add
   `implementations` at that signing.
-- **Maintainer decision required:** choose (a) or (b) above — this is the one
-  genuine judgment call the audit surfaced.
+- **Maintainer decision (2026-12-07):** option **(a)** — keep both claims.
+  The product provides OIDC (RP) for management login and LDAP binding for
+  end-user quarantine login; at renewal the badge `notes` must state the
+  LDAP scope explicitly (quarantine login only, not management access).
 
 ## 6. proxmox / proxmox-datacenter-manager / 1.2
 
@@ -128,7 +130,7 @@ implementation metadata.
 | keycloak/keycloak 26.8.2 | conformant | verification recorded as pending on a certified badge | complete at renewal; add `implementations` |
 | proxmox/proxmox-ve 9.3 | conformant | verification pending | complete at renewal; add `implementations` |
 | proxmox/proxmox-backup-server 4.2 | conformant | verification pending | complete at renewal; add `implementations` |
-| proxmox/proxmox-mail-gateway 9.1 | conformant | **LDAP scope undecided** + verification pending | maintainer decision (a)/(b) at renewal |
+| proxmox/proxmox-mail-gateway 9.1 | conformant | LDAP scope (decided 2026-12-07: keep, note quarantine-only) + verification pending | at renewal: scope note in `notes` + `implementations` |
 | proxmox/proxmox-datacenter-manager 1.2 | conformant | verification pending | complete at renewal; add `implementations` |
 
 **No existing claim was found to rely on a separately installed extension, an

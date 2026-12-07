@@ -1,5 +1,7 @@
 # Contributing
 
+Start with the [public contributor guide](https://docs.openauthcert.org/contribute/).
+
 ## Code
 
 ```bash

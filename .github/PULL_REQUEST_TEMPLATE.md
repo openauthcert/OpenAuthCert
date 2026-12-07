@@ -9,8 +9,7 @@
 
 See the full guide: https://openauthcert.org/apply
 
-- [ ] This PR **only adds** files under `registry/` (applications may never
-      modify existing badges — edits are refused at signing).
+- [ ] This PR only adds new badge files and, if needed, appends new vendor entries to `registry/vendor-registry/vendors.json`; existing records remain unchanged.
 - [ ] The badge JSON has `"spec_version": "2"`, `"status": "pending"`, an
       empty `"digital_signature"`, and **no** `issued_at`/`expires_at`
       (the Initiative stamps dates at signing).
@@ -19,7 +18,7 @@ See the full guide: https://openauthcert.org/apply
       provided by the product's standard free distribution itself — **not** by
       a separately installed extension, community plugin, external
       authentication gateway, paid module or trial
-      (see the [certification boundary](https://openauthcert.org/docs/spec#certification-boundary)).
+      (see the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary)).
 - [ ] `evidence_urls` lists public `https://` evidence for every claim —
       signing is mechanically refused when it is missing or empty.
 - [ ] Each claim matches the protocol role its badge type certifies

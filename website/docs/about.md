@@ -24,3 +24,7 @@ repository, as reviewable commits. No accounts, no fees, no paywall of our own.
 - The **[registry](/registry)** itself — every certification, searchable.
 - The **[public repository](https://github.com/openauthcert/openauthcert)** —
   where all of it actually happens.
+
+## Contribute
+
+[Choose a contribution path](https://docs.openauthcert.org/contribute/) for code, documentation, certification applications and community participation.

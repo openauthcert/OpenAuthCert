@@ -112,6 +112,7 @@ export default defineConfig({
         ],
       },
       { text: 'Docs', link: 'https://docs.openauthcert.org/' },
+      { text: 'Contribute', link: 'https://docs.openauthcert.org/contribute/' },
       { text: 'Contact', link: '/contact' },
       {
         text: 'More',

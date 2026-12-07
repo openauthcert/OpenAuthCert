@@ -1,0 +1,29 @@
+{
+  "spec_version": "2",
+  "vendor": "authentik",
+  "application": "authentik",
+  "version": "2026.11.0",
+  "badge_types": [
+    "free-sso-idp",
+    "free-ldap-support",
+    "free-oidc-support",
+    "free-saml-support",
+    "multi-idp-ready"
+  ],
+  "status": "pending",
+  "submission": "community",
+  "implementations": {
+    "free-sso-idp": { "model": "native" },
+    "free-ldap-support": { "model": "native" },
+    "free-oidc-support": { "model": "native" },
+    "free-saml-support": { "model": "native" }
+  },
+  "evidence_urls": [
+    "https://goauthentik.io/pricing/",
+    "https://docs.goauthentik.io/add-secure-apps/providers/",
+    "https://docs.goauthentik.io/users-sources/sources/",
+    "https://github.com/goauthentik/authentik/releases"
+  ],
+  "notes": "Community submission for the open-source self-hosted edition, assessed on vendor documentation for 2026.11.0. The free tier natively provides the OIDC/OAuth2 provider and SAML provider (SSO IdP role), an LDAP provider plus LDAP source binding, and OAuth/SAML sources for brokering (OIDC RP and SAML SP roles). The pricing page lists OIDC, SAML and LDAP under the free Open Source tier and pledges that no features move from open source to enterprise; enterprise adds directory integrations, device login and compliance features, none of which the claims rely on. No public endpoint is asserted; live checks omitted.",
+  "digital_signature": ""
+}

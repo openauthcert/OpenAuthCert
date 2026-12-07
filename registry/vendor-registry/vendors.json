@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-06",
+  "version": "2026-12-07",
   "vendors": [
     {
       "id": "acme-cloud",
@@ -16,6 +16,21 @@
       "id": "keycloak",
       "name": "Keycloak Project",
       "website": "https://www.keycloak.org"
+    },
+    {
+      "id": "authentik",
+      "name": "Authentik Security",
+      "website": "https://goauthentik.io"
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea (CommitGo, Inc.)",
+      "website": "https://about.gitea.com"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud GmbH",
+      "website": "https://nextcloud.com"
     }
   ]
 }

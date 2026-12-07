@@ -5,7 +5,7 @@ description: How the OpenAuthCert website handles data — no cookies, no analyt
 
 # Privacy policy
 
-*Last updated: 4 December 2026.*
+*Last updated: 7 December 2026.*
 
 OpenAuthCert is built to be privacy-minimal. This page describes, in plain language,
 everything this website does with data.

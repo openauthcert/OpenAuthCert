@@ -1,0 +1,26 @@
+{
+  "spec_version": "2",
+  "vendor": "nextcloud",
+  "application": "nextcloud",
+  "version": "35.0.3",
+  "badge_types": [
+    "free-ldap-support"
+  ],
+  "status": "certified",
+  "submission": "community",
+  "implementations": {
+    "free-ldap-support": {
+      "model": "bundled",
+      "activation_required": true
+    }
+  },
+  "evidence_urls": [
+    "https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_ldap.html",
+    "https://github.com/nextcloud/server/tree/master/apps/user_ldap",
+    "https://nextcloud.com/changelog/"
+  ],
+  "notes": "Community submission for Nextcloud Server (community edition), assessed on vendor documentation for 35.0.3. The first-party LDAP user and group backend (user_ldap) ships inside the standard free distribution — the admin manual states Nextcloud ships with an LDAP application that an administrator enables on the Apps page; activation is not installation. The PHP LDAP module it needs is a standard runtime dependency. OIDC and SAML support exist only as separately installed apps from the app store (user_oidc, user_saml) and are therefore outside the certification boundary and NOT claimed. No public endpoint is asserted; live checks omitted.",
+  "digital_signature": "ieGqDMaTY5KUPHtclqW0HayFKfM/cH3ZHKOaIhsa+75xT5I7YEDywC9O9tUbdVEU6ALlOLOeuoC2CFT524GWAA==",
+  "issued_at": "2026-12-07T09:19:34Z",
+  "expires_at": "2027-12-07T09:19:34Z"
+}

@@ -22,8 +22,9 @@ implementation metadata.
 ## 1. acme-cloud / cloud-sso / 1.0.0
 
 - **Claims:** `free-oidc-support`, `free-saml-support`
-- **Existing evidence:** fictional (`.test` domains); the entry is the
-  documented format example (`example: true` vendor), not a real certification.
+- **Existing evidence:** a self-referential spec link; the vendor itself is
+  fictional (`.test` website per RFC 6761) — the entry is the documented
+  format example (`example: true` vendor), not a real certification.
 - **Boundary discrepancy:** none — the entry certifies nothing real.
 - **Remediation:** when the example is next re-signed for documentation
   purposes, include `implementations` so the example demonstrates the full
@@ -107,8 +108,10 @@ implementation metadata.
   quarantine-only LDAP binding satisfies `free-ldap-support` and say so in
   `notes`, or (b) drop the LDAP claim for this product. Add
   `implementations` at that signing.
-- **Maintainer decision required:** choose (a) or (b) above — this is the one
-  genuine judgment call the audit surfaced.
+- **Maintainer decision (2026-12-07):** option **(a)** — keep both claims.
+  The product provides OIDC (RP) for management login and LDAP binding for
+  end-user quarantine login; at renewal the badge `notes` must state the
+  LDAP scope explicitly (quarantine login only, not management access).
 
 ## 6. proxmox / proxmox-datacenter-manager / 1.2
 
@@ -127,7 +130,7 @@ implementation metadata.
 | keycloak/keycloak 26.8.2 | conformant | verification recorded as pending on a certified badge | complete at renewal; add `implementations` |
 | proxmox/proxmox-ve 9.3 | conformant | verification pending | complete at renewal; add `implementations` |
 | proxmox/proxmox-backup-server 4.2 | conformant | verification pending | complete at renewal; add `implementations` |
-| proxmox/proxmox-mail-gateway 9.1 | conformant | **LDAP scope undecided** + verification pending | maintainer decision (a)/(b) at renewal |
+| proxmox/proxmox-mail-gateway 9.1 | conformant | LDAP scope (decided 2026-12-07: keep, note quarantine-only) + verification pending | at renewal: scope note in `notes` + `implementations` |
 | proxmox/proxmox-datacenter-manager 1.2 | conformant | verification pending | complete at renewal; add `implementations` |
 
 **No existing claim was found to rely on a separately installed extension, an
@@ -135,5 +138,8 @@ external authentication implementation, or a commercial entitlement.** The
 discrepancies found are process-level (certification issued while the notes
 still describe verification as pending — community submissions reviewed on
 documentary evidence) plus one open scope question (PMG LDAP). The boundary
-rules shipped with this report make the process gap unrepeatable: issuance now
-mechanically requires the completed claim-level eligibility assessment.
+rules shipped with this report make the *metadata omission* unrepeatable:
+issuance now mechanically requires declared claim-level implementation
+metadata and evidence. Whether the recorded verification is actually complete
+remains a human judgment — the binary eligibility-verdict rule in the review
+criteria is what closes that part of the gap.

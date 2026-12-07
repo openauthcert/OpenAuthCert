@@ -35,9 +35,11 @@ const FOUNDATIONAL = new Set<string>(FOUNDATIONAL_BADGE_TYPES);
 export function requiresImplementations(badge: Badge): boolean {
   if (badge.status !== "certified" && badge.status !== "revoked") return false;
   if (!badge.issued_at) return false;
-  return (
-    Date.parse(badge.issued_at) >= Date.parse(BOUNDARY_METADATA_REQUIRED_FROM)
-  );
+  const issued = Date.parse(badge.issued_at);
+  // Fail CLOSED: a review date that doesn't parse (e.g. an RFC 3339 leap
+  // second Ajv accepts but Date.parse refuses) never grandfathers a badge.
+  if (Number.isNaN(issued)) return true;
+  return issued >= Date.parse(BOUNDARY_METADATA_REQUIRED_FROM);
 }
 
 /**
@@ -52,9 +54,19 @@ export function eligibilityErrors(
   badge: Badge,
   opts: { requireImplementations: boolean },
 ): string[] {
+  // Schema validation normally runs first, but this module is also exported
+  // to the browser (no Ajv there) — so never assume shape: fail closed.
+  const shape = badge as unknown;
+  if (shape === null || typeof shape !== "object" || Array.isArray(shape)) {
+    return ["badge must be a JSON object"];
+  }
   const errors: string[] = [];
   const types = Array.isArray(badge.badge_types) ? badge.badge_types : [];
-  const foundationalClaims = types.filter((t) => FOUNDATIONAL.has(t));
+  // DISTINCT foundational claims (schema uniqueItems also forbids duplicates,
+  // but this function must not weaken without it).
+  const foundationalClaims = [...new Set(types)].filter((t) =>
+    FOUNDATIONAL.has(t),
+  );
 
   if (types.includes("multi-idp-ready") && foundationalClaims.length < 2) {
     errors.push(
@@ -66,7 +78,13 @@ export function eligibilityErrors(
 
   const impl = badge.implementations ?? {};
   for (const key of Object.keys(impl)) {
-    if (!types.includes(key as FoundationalBadgeType)) {
+    // Only foundational capabilities carry an implementation model (the
+    // composite multi-idp-ready never does — schema enforces this too).
+    if (!FOUNDATIONAL.has(key)) {
+      errors.push(
+        `implementations declares "${key}", which is not a foundational capability — only ${FOUNDATIONAL_BADGE_TYPES.join(", ")} carry an implementation model`,
+      );
+    } else if (!types.includes(key as FoundationalBadgeType)) {
       errors.push(
         `implementations declares "${key}" which is not in badge_types — every implementation entry must correspond to a claimed capability`,
       );

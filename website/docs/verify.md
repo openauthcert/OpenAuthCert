@@ -72,7 +72,7 @@ A valid signature proves the authenticity of the document — the lifecycle chec
 status *inside* it. The [registry](/registry) is authoritative for current status: a
 revoked badge's pre-revocation copy still verifies cryptographically, which is why the
 verifier cross-checks the registry entry. Both matter; see the
-[trust model](/docs/trust).
+[trust model](https://docs.openauthcert.org/docs/trust).
 
 ## Verify from the command line
 

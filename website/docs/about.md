@@ -10,17 +10,17 @@ Single sign-on keeps sliding behind enterprise paywalls — the "SSO tax". The
 a public, cryptographically signed registry of products whose identity
 essentials — LDAP, OIDC, SAML — are certified to ship **in the free tier**.
 
-The Initiative is currently [one volunteer maintainer](/docs/governance#who-runs-this)
+The Initiative is currently [one volunteer maintainer](https://docs.openauthcert.org/docs/governance#who-runs-this)
 plus the automation in the repository — vendor-neutral by process, not by committee:
 every decision is a signed, public, verifiable artifact. Everything it does —
-[reviews](/apply), [signing](/docs/governance), [revocations](/docs/governance#revocation-triggers),
-even its [key rotations](/docs/trust#trust-root-history) — happens in a public Git
+[reviews](/apply), [signing](https://docs.openauthcert.org/docs/governance), [revocations](https://docs.openauthcert.org/docs/governance#revocation-triggers),
+even its [key rotations](https://docs.openauthcert.org/docs/trust#trust-root-history) — happens in a public Git
 repository, as reviewable commits. No accounts, no fees, no paywall of our own.
 
 ## Dig deeper
 
-- The **[documentation wiki](/docs/)** — specification, governance, trust model,
-  policies and the [FAQ](/docs/faq).
+- The **[documentation wiki](https://docs.openauthcert.org/)** — specification, governance, trust model,
+  policies and the [FAQ](https://docs.openauthcert.org/docs/faq).
 - The **[registry](/registry)** itself — every certification, searchable.
 - The **[public repository](https://github.com/openauthcert/openauthcert)** —
   where all of it actually happens.

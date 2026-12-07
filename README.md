@@ -11,7 +11,7 @@
 [![Compliance monitoring](https://github.com/openauthcert/OpenAuthCert/actions/workflows/probe-compliance.yml/badge.svg)](https://github.com/openauthcert/OpenAuthCert/actions/workflows/probe-compliance.yml)
 [![License](https://img.shields.io/github/license/openauthcert/OpenAuthCert)](LICENSE)
 
-[Website](https://openauthcert.org) · [Apply for certification](https://openauthcert.org/apply) · [OACI](https://github.com/openauthcert) · [Sponsor](https://github.com/sponsors/openauthcert)
+[Website](https://openauthcert.org) · [Documentation](https://docs.openauthcert.org/) · [Apply for certification](https://openauthcert.org/apply) · [OACI](https://github.com/openauthcert) · [Sponsor](https://github.com/sponsors/openauthcert)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 OpenAuthCert certifies that software products offer **open-identity support in their free tier**. Each certification (badge) is an Ed25519-signed JSON document in this repository's public registry, verifiable offline against the Initiative's public key — and, where the badge declares live `checks` endpoints, re-checked nightly against them.
 
-Certification describes **the product itself** (the identified edition and version, as its standard free distribution ships): a capability counts only when it is native or a bundled first-party module — never when a separately installed extension, community plugin, external authentication gateway or paid module supplies it. Each claim records its implementation model in the badge's signed `implementations` field (badges signed before 2026-12-07 pick it up at their next review); see the [certification boundary](https://openauthcert.org/docs/spec#certification-boundary).
+Certification describes **the product itself** (the identified edition and version, as its standard free distribution ships): a capability counts only when it is native or a bundled first-party module — never when a separately installed extension, community plugin, external authentication gateway or paid module supplies it. Each claim records its implementation model in the badge's signed `implementations` field (badges signed before 2026-12-07 pick it up at their next review); see the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary).
 
 Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0** · Registry data: **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** (credit "OpenAuthCert — openauthcert.org")
 
@@ -33,8 +33,10 @@ Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0*
 | `packages/cli` | `@openauthcert/cli` — the `oac` tool: `keygen`, `sign`, `verify`, `validate`, `revoke`, `probe`. |
 | `registry/` | The public registry: `badge-registry/<vendor>/<application>/<version>.json` (signed badges), `vendor-registry/vendors.json`, `evidence/` (probe output; history lives on the `evidence-data` branch). |
 | `specs/badge-spec/` | `schema-v2.json` (single schema source), `public.pem` (single public-key source), archived v1 schema. |
-| `website/` | VitePress site: docs, searchable registry, in-browser verifier, embeddable live status badges, contact + privacy pages. |
+| `website/` | VitePress site: legacy documentation redirects, searchable registry, in-browser verifier, embeddable live status badges, contact + privacy pages. |
 | `.github/workflows/` | CI, registry validation, the required `registry-gate` check that keeps unsigned-badge PRs red (applications never merge directly), Pages deploy (nightly), nightly compliance probe with 7-strike auto-revocation, one-click certification signing (`sign-badge`), application auto-close after the certification PR merges (`close-application`), recovery signing for a pending badge merged by mistake (`recover-pending`), weekly probe-backed auto-renewal (`renew-badges`), one-click key rotation with automatic registry re-signing (`rotate-key`), manual revocation. |
+
+Public documentation is maintained in [openauthcert/docs.openauthcert.org](https://github.com/openauthcert/docs.openauthcert.org). Schemas, signing keys and registry records remain authoritative in this repository.
 
 Toolchain: **Node 22**, **pnpm** (versions shared via `catalog:` in `pnpm-workspace.yaml`), TypeScript 6, Vitest 5. The engine packages carry their own `vite` so Vitest 5 coexists with VitePress's Vite 5. TypeScript 7 is deliberately deferred.
 
@@ -107,12 +109,12 @@ The **public** key is committed at `specs/badge-spec/public.pem` and served at `
 
 Application PRs are **never merged directly** — the required `registry-gate` check keeps any PR that adds or modifies an unsigned badge red, by design. Review the application PR, then run the **`sign-badge`** workflow with just its PR number: the run captures the exact head commit, displays it with the full file list in the run summary, and the environment approval confirms precisely that content — a push in between hits the stale-review refusal. Optionally pass `head_sha` (the full 64-character SHA you reviewed — this repository uses SHA-256 object names) as strict mode: the run then refuses if the branch moved after your review. Either way it accepts only newly **added** `pending` badge files at canonical paths (never modifications of existing badges, never symlinks), flips them to `certified`, stamps the 12-month window, signs with the secret key and opens an auto-merging certification PR. The `close-application` workflow closes the application PR only **after** that certification PR merges — the "Closes #…" line in the certify PR body does not do it. The key never leaves GitHub's secret store — no local tooling needed.
 
-If a pending application was merged into `main` by mistake, run **`recover-pending`** (badge path + original application PR number): it signs the badge through the same protections. Never hand-edit the registry. The full runbook, including troubleshooting, is at [openauthcert.org/docs/operations](https://openauthcert.org/docs/operations).
+If a pending application was merged into `main` by mistake, run **`recover-pending`** (badge path + original application PR number): it signs the badge through the same protections. Never hand-edit the registry. The full runbook, including troubleshooting, is at [Maintainer operations](https://docs.openauthcert.org/docs/operations).
 
 ### Key rotation (one click, nothing goes invalid)
 
 1. `make keygen` locally → store the NEW seed: `gh secret set OAC_PRIVATE_KEY_B64 --env OpenAuthCert-signing --body "<seed>"`. It must be the **environment** secret: the signing jobs read the `OpenAuthCert-signing` environment, so a repo-level secret is shadowed and the rotation would silently re-sign with the OLD key.
-2. Run the **`rotate-key`** workflow (type `ROTATE` to confirm). It derives the matching `public.pem` from the secret, automatically **re-signs every signed badge in place** (statuses and dates untouched), archives the retired key under `specs/badge-spec/archive/` and appends the rotation to the public log `specs/badge-spec/key-history.json` — all validated and delivered through one auto-merging PR. The trust page renders the log, so rotations are publicly visible with no extra step.
+2. Run the **`rotate-key`** workflow (type `ROTATE` to confirm). It derives the matching `public.pem` from the secret, automatically **re-signs every signed badge in place** (statuses and dates untouched), archives the retired key under `specs/badge-spec/archive/` and appends the rotation to the public log `specs/badge-spec/key-history.json` — all validated and delivered through one auto-merging PR. The trust page links to the authoritative log, so rotations are publicly visible with no extra step.
 
 The trust root was last rotated at the **v2 launch (2026-12)**; nothing signed before then verifies (by design — no real certifications existed).
 

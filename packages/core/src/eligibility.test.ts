@@ -226,4 +226,45 @@ describe("grandfathering of previously signed badges", () => {
   it("never requires implementations on pending applications in the registry walk (the signing gate enforces it at issuance)", () => {
     expect(requiresImplementations(base)).toBe(false);
   });
+
+  it("fails CLOSED on an unparseable issued_at (e.g. a leap second Ajv accepts but Date.parse refuses)", () => {
+    const b = signed("2027-06-30T23:59:60Z");
+    expect(Number.isNaN(Date.parse(b.issued_at!))).toBe(true);
+    expect(requiresImplementations(b)).toBe(true);
+  });
+});
+
+describe("hardening — behavior without a schema validator in front", () => {
+  it("returns an error (never throws) on a non-object badge", () => {
+    for (const junk of [null, [], "x", 42]) {
+      expect(eligibilityErrors(junk as unknown as Badge, atIssuance)).toEqual([
+        "badge must be a JSON object",
+      ]);
+    }
+  });
+
+  it("counts DISTINCT foundational claims even with duplicated badge_types (schema uniqueItems absent)", () => {
+    const b = {
+      ...base,
+      badge_types: ["multi-idp-ready", "free-oidc-support", "free-oidc-support"],
+    } as unknown as Badge;
+    expect(eligibilityErrors(b, { requireImplementations: false }).join(" ")).toMatch(
+      /multi-idp-ready requires at least two/,
+    );
+  });
+
+  it("flags an implementations entry for multi-idp-ready itself, independent of the schema", () => {
+    const b = {
+      ...base,
+      badge_types: ["free-ldap-support", "free-oidc-support", "multi-idp-ready"],
+      implementations: {
+        "free-ldap-support": { model: "native" },
+        "free-oidc-support": { model: "native" },
+        "multi-idp-ready": { model: "native" },
+      },
+    } as unknown as Badge;
+    expect(eligibilityErrors(b, atIssuance).join(" ")).toMatch(
+      /not a foundational capability/,
+    );
+  });
 });

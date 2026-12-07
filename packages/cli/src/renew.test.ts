@@ -24,6 +24,7 @@ function makeBadge(overrides: Partial<Badge>): Badge {
     version: "1.0.0",
     badge_types: ["free-sso-idp"],
     status: "certified",
+    implementations: { "free-sso-idp": { model: "native" } },
     issued_at: "2026-06-20T00:00:00Z",
     expires_at: "2027-06-20T00:00:00Z", // 5 days after NOW
     checks: { oidc_discovery: "https://x/.well-known/openid-configuration" },
@@ -68,6 +69,13 @@ describe("renewCandidates", () => {
     });
     expect(out).toHaveLength(1);
     expect(out[0]?.reason).toBe("grace");
+  });
+
+  it("skips a badge lacking boundary metadata — grandfathered badges renew through review, never unattended", () => {
+    writeRegistryBadge(root, makeBadge({ implementations: undefined }));
+    expect(
+      renewCandidates(root, cleanState("acme-cloud/cloud-sso/1.0.0"), { now: NOW }),
+    ).toHaveLength(0);
   });
 
   it("skips a badge expiring beyond the window (too early to renew)", () => {
@@ -244,6 +252,7 @@ describe("renew policy (review panel)", () => {
       root,
       makeBadge({
         badge_types: ["free-saml-support"],
+        implementations: { "free-saml-support": { model: "native" } },
         checks: { saml_metadata: "https://x/saml/metadata" },
       }),
     );

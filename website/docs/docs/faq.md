@@ -3,6 +3,9 @@ title: FAQ
 description: The short answers — what certification proves, what it costs, expiry, revocation, the example badge, and verifying without trusting this site.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/faq).
+
+
 # Frequently asked questions
 
 <details class="faq">

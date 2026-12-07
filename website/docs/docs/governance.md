@@ -3,6 +3,9 @@ title: Governance
 description: How the OpenAuthCert Initiative reviews, signs, renews and revokes certifications — including the nightly compliance probe and the 7-strike automatic revocation.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/governance).
+
+
 # Governance
 
 The **OpenAuthCert Initiative** stewards badge issuance, renewal, revocation and

@@ -29,7 +29,7 @@ No email addresses to leak, no third-party form processors.
   <span class="contact-card__icon">❓</span>
   <a class="contact-card__title" href="https://github.com/openauthcert/openauthcert/issues/new?template=question.yml">General question</a>
   <p>Anything about the project, the spec, governance or the registry that isn't
-  covered by the <a href="./docs/faq">FAQ</a> or the rest of the <a href="./docs/">documentation</a>.</p>
+  covered by the <a href="https://docs.openauthcert.org/docs/faq">FAQ</a> or the rest of the <a href="https://docs.openauthcert.org/">documentation</a>.</p>
 </div>
 
 <div class="contact-card">

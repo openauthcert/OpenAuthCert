@@ -25,11 +25,11 @@ For a new vendor, choose a unique, stable lowercase ID, preferably a recognizabl
 
 ## 1. Confirm you meet the criteria
 
-Pick the [badge type](/docs/spec#badge-types) you are claiming and make sure the feature is
+Pick the [badge type](https://docs.openauthcert.org/docs/spec#badge-types) you are claiming and make sure the feature is
 available **in your product's free tier** — not trialware, not seat-limited to
 uselessness, not behind an "enterprise" paywall.
 
-Then check the [certification boundary](/docs/spec#certification-boundary):
+Then check the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary):
 the capability must be provided by **the product distribution itself** —
 implemented natively, or as a first-party module bundled with the standard
 free distribution (needing admin activation is fine). A capability that only
@@ -51,7 +51,7 @@ together and one certification PR signs them all):
 registry/badge-registry/<vendor>/<application>/<version>.json
 ```
 
-Include the required fields from the [specification](/docs/spec#fields) with
+Include the required fields from the [specification](https://docs.openauthcert.org/docs/spec#fields) with
 `status: "pending"` and an **empty** `digital_signature` (`""`) — applications are
 unsigned by design; only the Initiative signs. List in `badge_types` **only the
 capabilities you actually offer for free** (one or several): the badge, the registry
@@ -91,7 +91,7 @@ include `issued_at` or `expires_at`: the Initiative stamps both at signing.
 
 (`checks` is optional — see below for when to declare it.)
 
-`implementations` is the [certification boundary](/docs/spec#certification-boundary)
+`implementations` is the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary)
 made explicit: for **each** foundational claim, declare how your product
 provides it — `"native"` (implemented in the product) or `"bundled"`
 (first-party module shipped inside the standard free distribution; add
@@ -153,7 +153,7 @@ Two different kinds of supporting material — don't mix them up:
   **This is what reviewers weigh during the human review**: strong public evidence is
   the main factor in approval.
 - `checks` — live, stable endpoints (OIDC discovery URL, SAML metadata URL, docs
-  page) that the [nightly probe](/docs/governance#staying-certified) re-tests **after**
+  page) that the [nightly probe](https://docs.openauthcert.org/docs/governance#staying-certified) re-tests **after**
   certification, forever. These URLs must stay valid for the life of the badge —
   moving them reads as a failure. For cloud/SaaS products with SSO-IdP or SAML
   claims, reviewers will normally expect `checks`; those claims, with matching
@@ -216,7 +216,7 @@ submit an application for software they merely use: set
 are not claiming to speak for the vendor — and the registry permanently labels
 the entry **community-submitted**, so nobody can mistake it for a
 vendor-confirmed one. The review itself is identical: public evidence, the
-same [criteria](/docs/review-criteria), the same signature. If your vendor's
+same [criteria](https://docs.openauthcert.org/docs/review-criteria), the same signature. If your vendor's
 only web presence is a GitHub repository: the challenge file works on any
 static site, GitHub Pages included (serve
 `/.well-known/openauthcert-challenge.txt` from the Pages root) — but if you
@@ -236,9 +236,9 @@ Stuck at any point? Open a
 
 **If the application is denied**, the PR is closed with the reasoning written in
 the thread, and the decision is recorded in the public
-[review ledger](/docs/governance#the-review-ledger) (action `denied`). Nothing
+[review ledger](https://docs.openauthcert.org/docs/governance#the-review-ledger) (action `denied`). Nothing
 lands in the registry. You may re-apply at any time with new evidence, and a
-decision you believe is wrong can be [disputed](/docs/governance#disputes-and-appeals).
+decision you believe is wrong can be [disputed](https://docs.openauthcert.org/docs/governance#disputes-and-appeals).
 
 ## 6. Certification (signing)
 
@@ -260,7 +260,7 @@ is closed automatically. The site redeploys; your badge appears in the
   the project's own code, runs on every PR, and is not about your application. `registry-gate` stays **red for the whole life of your
   application** — that is normal, and not yours to fix.
 - **Days** — a maintainer reviews your evidence against the published
-  [criteria](/docs/review-criteria) and asks questions publicly in the PR thread.
+  [criteria](https://docs.openauthcert.org/docs/review-criteria) and asks questions publicly in the PR thread.
 - **On approval** — the maintainer dispatches the signing run pinned to the
   exact commit they reviewed; a second human approval releases the signing key,
   and a certification PR opens carrying your signed badge.
@@ -268,7 +268,7 @@ is closed automatically. The site redeploys; your badge appears in the
   application PR is closed, and your badge goes live.
 
 The maintainer side of this pipeline is documented step by step in
-[maintainer operations](/docs/operations).
+[maintainer operations](https://docs.openauthcert.org/docs/operations).
 
 ## Keeping your certification
 
@@ -276,7 +276,7 @@ The maintainer side of this pipeline is documented step by step in
   when **every** certified claim is probe-covered: `free-sso-idp` (via your own OIDC
   discovery document) and `free-saml-support` (via your own SP metadata) — and the
   badge already carries its claim-level
-  [`implementations`](/docs/spec#certification-boundary) metadata (a badge issued
+  [`implementations`](https://docs.openauthcert.org/docs/spec#certification-boundary) metadata (a badge issued
   before that field existed goes through one review renewal first). If the
   nightly probe record is clean, renewal needs **no action from anyone**: in the
   weeks before expiry the `renew-badges` workflow re-signs the badge for another
@@ -287,7 +287,7 @@ The maintainer side of this pipeline is documented step by step in
   `free-oidc-support`, `free-ldap-support` (always) or `multi-idp-ready` renews
   through a review PR (same process as applying) before expiry: those claims are
   review-verified by policy, at issuance and at renewal. The renewal review
-  re-checks the [certification boundary](/docs/spec#certification-boundary),
+  re-checks the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary),
   and a badge issued before the boundary metadata existed picks up its
   `implementations` entries at this point — grandfathering ends at the
   badge's next review.
@@ -308,7 +308,7 @@ The maintainer side of this pipeline is documented step by step in
 Every registry entry has an **Embed this badge** panel with copy-paste snippets. All
 variants render the live status image — it flips to *expired* or *revoked* on its
 own, so the status on your site always tracks the registry (load the image from
-`openauthcert.org`; don't copy it — see the [badge usage policy](/docs/badge-usage)):
+`openauthcert.org`; don't copy it — see the [badge usage policy](https://docs.openauthcert.org/docs/badge-usage)):
 
 - **Markdown / HTML image**, linking to your registry entry:
 

@@ -3,6 +3,9 @@ title: Maintainer operations
 description: The maintainer runbook — reviewing applications, dispatching the signing workflow, environment approval, recovery paths, key handling and troubleshooting.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/operations).
+
+
 # Maintainer operations
 
 The runbook for everything a maintainer does between "an application PR exists"

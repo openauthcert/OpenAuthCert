@@ -3,6 +3,9 @@ title: Badge specification
 description: The OpenAuthCert badge format — fields, badge types, canonicalization, signing model and lifecycle. Schema v2.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/spec).
+
+
 # Badge specification (v2)
 
 A badge is a single JSON document, signed by the Initiative, that certifies one

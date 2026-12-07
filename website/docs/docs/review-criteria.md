@@ -3,6 +3,9 @@ title: Review criteria
 description: What a maintainer actually checks before signing a certification — the free-tier boundary, the evidence bar, and where judgment is involved.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/review-criteria).
+
+
 # Review criteria
 
 What gets checked before any application is signed. The point of writing it

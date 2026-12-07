@@ -80,7 +80,7 @@ certified badges flip to **expired** when their validity window lapses and to
 
 New certifications land through pull requests reviewed by the Initiative's maintainers —
 see [Apply for certification](/apply). CI validates every submission against the
-[badge schema](/docs/spec) and verifies its signature before merge.
+[badge schema](https://docs.openauthcert.org/docs/spec) and verifies its signature before merge.
 
 <style scoped>
 .registry-sort {

@@ -3,6 +3,9 @@ title: Documentation
 description: Everything about OpenAuthCert in one place — the spec, verification guides, certification lifecycle, governance, trust model and operations.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/).
+
+
 # Documentation
 
 Every reference the rest of the site points at, organized by what you're trying to

@@ -46,6 +46,18 @@ function routeOf(relativePath: string): string {
   return relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
 }
 
+// Fixed destinations only; never derive the destination origin from user input.
+const legacyDocs: Record<string, string> = {
+  "docs/index.md": "https://docs.openauthcert.org/docs/",
+  "docs/faq.md": "https://docs.openauthcert.org/docs/faq",
+  "docs/spec.md": "https://docs.openauthcert.org/docs/spec",
+  "docs/review-criteria.md": "https://docs.openauthcert.org/docs/review-criteria",
+  "docs/operations.md": "https://docs.openauthcert.org/docs/operations",
+  "docs/governance.md": "https://docs.openauthcert.org/docs/governance",
+  "docs/trust.md": "https://docs.openauthcert.org/docs/trust",
+  "docs/badge-usage.md": "https://docs.openauthcert.org/docs/badge-usage"
+}
+
 export default defineConfig({
   // Default '/' (production, openauthcert.org). OAC_BASE lets a preview build
   // be served under a sub-path (e.g. an artifact/mockup viewer) untouched.
@@ -59,6 +71,16 @@ export default defineConfig({
   // Per-page canonical + og tags (v1 pointed every page's canonical at the
   // homepage; this computes the real URL for each page).
   transformPageData(pageData) {
+    const destination = legacyDocs[pageData.relativePath]
+    if (destination) {
+      pageData.frontmatter.head ??= []
+      pageData.frontmatter.head.push(
+        ['link', { rel: 'canonical', href: destination }],
+        ['meta', { name: 'robots', content: 'noindex, follow' }],
+        ['script', {}, `window.location.replace(${JSON.stringify(destination)} + window.location.search + window.location.hash)`],
+      )
+      return
+    }
     const route = routeOf(pageData.relativePath)
     const url = route ? `${SITE_URL}/${route}` : `${SITE_URL}/`
     const title = pageData.frontmatter.title

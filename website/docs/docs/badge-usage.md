@@ -3,6 +3,9 @@ title: Badge usage policy
 description: The terms under which vendors may display the OpenAuthCert name and badge — live images only, current certifications only, no modified or frozen copies.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/badge-usage).
+
+
 # Badge usage policy
 
 The OpenAuthCert name and the badge design are marks of the OpenAuthCert

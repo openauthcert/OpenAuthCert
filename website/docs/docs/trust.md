@@ -3,6 +3,9 @@ title: Trust model
 description: What an OpenAuthCert signature proves, what it doesn't, and how authenticity and freshness are verified across the CLI, CI and the browser.
 ---
 
+> **Documentation has moved.** [Open this page on the official documentation portal](https://docs.openauthcert.org/docs/trust).
+
+
 # Trust model
 
 <script setup lang="ts">

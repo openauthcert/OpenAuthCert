@@ -123,39 +123,6 @@ export default defineConfig({
       },
     ],
 
-    // The documentation wiki: every /docs/ page shares this left sidebar.
-    sidebar: {
-      '/docs/': [
-        {
-          text: 'Documentation',
-          items: [
-            { text: 'Overview', link: '/docs/' },
-            { text: 'FAQ', link: '/docs/faq' },
-          ],
-        },
-        {
-          text: 'Certification',
-          items: [
-            { text: 'Badge specification', link: '/docs/spec' },
-            { text: 'Review criteria', link: '/docs/review-criteria' },
-            { text: 'Maintainer operations', link: '/docs/operations' },
-            { text: 'Governance', link: '/docs/governance' },
-          ],
-        },
-        {
-          text: 'Trust',
-          items: [
-            { text: 'Trust model', link: '/docs/trust' },
-          ],
-        },
-        {
-          text: 'Policies',
-          items: [
-            { text: 'Badge usage', link: '/docs/badge-usage' },
-          ],
-        },
-      ],
-    },
     socialLinks: [{ icon: 'github', link: GITHUB_REPO_URL }],
     search: { provider: 'local' },
     outline: { level: [2, 3] },

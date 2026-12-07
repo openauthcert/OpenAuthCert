@@ -18,7 +18,8 @@ data.
   yourself).
 - `review-ledger.jsonl` — one JSON line per certification decision, human
   and automated. Fields: `ts`, `action` (`certified` · `renewed` ·
-  `revoked` · `denied`), `slugs`, `reviewed_by` (the GitHub account that
+  `revoked` · `denied` · `amended` — a signed badge re-signed with
+  maintainer-authorized metadata, dates untouched), `slugs`, `reviewed_by` (the GitHub account that
   dispatched the signing run, or the automation id with its run URL in
   `note`), `pr`, `head_sha`, optional `note`.
 - `audits/` — point-in-time audit reports over the registry (e.g. the

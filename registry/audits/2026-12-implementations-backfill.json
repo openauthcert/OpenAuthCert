@@ -1,0 +1,50 @@
+{
+  "description": "Maintainer-authorized backfill of claim-level implementations metadata onto badges signed before the certification boundary's enforcement date (2026-12-07). Source: the certification-boundary impact report in this directory. Models were established there from the recorded evidence: every claim below is implemented in the product's own free distribution. The backfill-implementations workflow applies EXACTLY this file, re-signs with issuance and expiry dates untouched, and publishes through a gated certification PR.",
+  "badges": [
+    {
+      "file": "registry/badge-registry/keycloak/keycloak/26.8.2.json",
+      "implementations": {
+        "free-sso-idp": { "model": "native" },
+        "free-ldap-support": { "model": "native" },
+        "free-oidc-support": { "model": "native" },
+        "free-saml-support": { "model": "native" }
+      }
+    },
+    {
+      "file": "registry/badge-registry/proxmox/proxmox-ve/9.3.json",
+      "implementations": {
+        "free-ldap-support": { "model": "native" },
+        "free-oidc-support": { "model": "native" }
+      }
+    },
+    {
+      "file": "registry/badge-registry/proxmox/proxmox-backup-server/4.2.json",
+      "implementations": {
+        "free-ldap-support": { "model": "native" },
+        "free-oidc-support": { "model": "native" }
+      }
+    },
+    {
+      "file": "registry/badge-registry/proxmox/proxmox-datacenter-manager/1.2.json",
+      "implementations": {
+        "free-ldap-support": { "model": "native" },
+        "free-oidc-support": { "model": "native" }
+      }
+    },
+    {
+      "file": "registry/badge-registry/proxmox/proxmox-mail-gateway/9.1.json",
+      "implementations": {
+        "free-ldap-support": { "model": "native" },
+        "free-oidc-support": { "model": "native" }
+      },
+      "append_note": "Scope decided 2026-12-07: the LDAP claim covers end-user quarantine authentication only; management access uses OIDC (RP)."
+    },
+    {
+      "file": "registry/badge-registry/acme-cloud/cloud-sso/1.0.0.json",
+      "implementations": {
+        "free-oidc-support": { "model": "native" },
+        "free-saml-support": { "model": "native" }
+      }
+    }
+  ]
+}

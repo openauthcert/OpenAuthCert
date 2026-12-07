@@ -1,0 +1,131 @@
+name: backfill-implementations
+
+# One-shot, maintainer-dispatched: adds the claim-level `implementations`
+# metadata (certification boundary) to the badges signed BEFORE the
+# enforcement date (2026-12-07) and re-signs them, with issuance and expiry
+# dates untouched. What gets applied is EXACTLY the committed, reviewed plan
+# in registry/audits/2026-12-implementations-backfill.json — nothing is
+# decided at run time. The script refuses badges that already carry
+# implementations, so the workflow is safely re-runnable and retires itself
+# once the plan is applied. Signing waits for the OpenAuthCert-signing
+# environment approval like every other signing run, and the result lands
+# through a gated, auto-merging certification PR (registry-gate verifies the
+# fresh signatures against the committed trust root).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Same queue as every signing path: never race another certification.
+concurrency:
+  group: certify-publish
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    environment: OpenAuthCert-signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Build core + CLI
+        run: pnpm --filter @openauthcert/cli... build
+
+      - name: Apply the reviewed plan, re-sign, and open an auto-merging PR
+        env:
+          OAC_PRIVATE_KEY_B64: ${{ secrets.OAC_PRIVATE_KEY_B64 }}
+          BOT_TOKEN_SET: ${{ secrets.OAC_BOT_TOKEN != '' }}
+          GH_TOKEN: ${{ secrets.OAC_BOT_TOKEN || github.token }}
+        run: |
+          set -o pipefail
+          trap 'rm -f "$RUNNER_TEMP/seed.b64"' EXIT
+          if [ -z "$OAC_PRIVATE_KEY_B64" ]; then
+            echo "::error::OAC_PRIVATE_KEY_B64 secret is not configured"; exit 1
+          fi
+          if [ "$BOT_TOKEN_SET" != "true" ]; then
+            echo "::error::OAC_BOT_TOKEN is not configured — a PR opened with github.token never gets CI, so required checks would never report and the certification PR could not merge"; exit 1
+          fi
+          ( umask 077; printf '%s' "$OAC_PRIVATE_KEY_B64" > "$RUNNER_TEMP/seed.b64" )
+          # Trust-root check BEFORE anything is signed: the secret must derive
+          # the committed public key, or the run stops with a clear error.
+          SEED_FILE="$RUNNER_TEMP/seed.b64" node scripts/check-signing-key.mjs
+
+          branch="certify/backfill-${{ github.run_id }}"
+          git checkout -B "$branch" origin/main
+
+          node scripts/backfill-implementations.mjs | tee "$RUNNER_TEMP/backfill.log"
+
+          # Re-sign every amended badge. `sign` fills only ABSENT dates, so
+          # issued_at/expires_at are preserved exactly.
+          grep '^amended ' "$RUNNER_TEMP/backfill.log" | while read -r _ slug; do
+            node packages/cli/dist/cli.js sign "registry/badge-registry/$slug.json" \
+              --seed-b64 "@$RUNNER_TEMP/seed.b64"
+          done
+
+          node packages/cli/dist/cli.js validate --pub specs/badge-spec/public.pem
+
+          # Ledger entry: the backfill is a signing decision, attributed to
+          # the maintainer who dispatched and approved this run.
+          BACKFILL_LOG="$RUNNER_TEMP/backfill.log" \
+          REVIEWER="${{ github.actor }}" \
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          node -e '
+            const fs = require("fs");
+            const slugs = [...fs.readFileSync(process.env.BACKFILL_LOG, "utf8").matchAll(/^amended\s+(\S+)/gm)].map((m) => m[1]);
+            if (slugs.length === 0) { console.error("no amended badges in the log"); process.exit(1); }
+            const entry = {
+              ts: new Date().toISOString().slice(0, 19) + "Z",
+              action: "amended",
+              slugs,
+              reviewed_by: process.env.REVIEWER,
+              pr: null,
+              head_sha: null,
+              note: `implementations metadata backfilled per registry/audits/2026-12-implementations-backfill.json; dates untouched; run ${process.env.RUN_URL}`,
+            };
+            fs.appendFileSync("registry/review-ledger.jsonl", JSON.stringify(entry) + "\n");
+          '
+          git add registry/review-ledger.jsonl registry/badge-registry
+
+          # Publish the branch with a GitHub-signed (Verified) commit via the
+          # API; fall back to a plain push if the API refuses, so the
+          # pipeline never stalls on a cosmetic.
+          MAIN_SHA=$(git rev-parse origin/main)
+          PUBLISH_FILES="$(git diff --name-only --cached)"
+          if gh api "repos/${{ github.repository }}/git/refs" -f ref="refs/heads/$branch" -f sha="$MAIN_SHA" >/dev/null 2>&1 \
+             && REPO="${{ github.repository }}" BRANCH="$branch" EXPECTED_OID="$MAIN_SHA" \
+                MESSAGE="Backfill implementations metadata on pre-boundary badges" FILES="$PUBLISH_FILES" node scripts/commit-via-api.mjs; then
+            echo "published $branch via the API (verified commit)"
+          else
+            echo "::warning::API publish failed; pushing a plain (unverified) commit instead"
+            git config user.name "oac-bot"
+            git config user.email "bot@openauthcert.org"
+            git commit -m "Backfill implementations metadata on pre-boundary badges"
+            git push -u origin "$branch"
+          fi
+          {
+            echo "Maintainer-authorized backfill of claim-level \`implementations\`"
+            echo "metadata onto badges signed before the certification boundary's"
+            echo "enforcement date, applying the reviewed plan in"
+            echo "\`registry/audits/2026-12-implementations-backfill.json\` exactly."
+            echo "Issuance and expiry dates are untouched; only the metadata (and"
+            echo "the PMG LDAP scope note) changed, and each badge was re-signed."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/backfill.log"
+            echo '```'
+            echo
+            echo "This PR auto-merges once required checks pass."
+          } > "$RUNNER_TEMP/pr-body.md"
+          pr_url=$(gh pr create --base main --head "$branch" \
+            --title "Backfill implementations metadata on pre-boundary badges" \
+            --body-file "$RUNNER_TEMP/pr-body.md")
+          echo "opened $pr_url"
+          gh pr merge --auto --squash "$pr_url" \
+            || echo "::warning::could not enable auto-merge (is 'Allow auto-merge' enabled?); PR left open"

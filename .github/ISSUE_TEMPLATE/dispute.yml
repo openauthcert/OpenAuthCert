@@ -8,7 +8,7 @@ body:
       value: |
         Target first response: 14 days. Where the badge declares live endpoints,
         the probe re-runs in the open. The full process:
-        https://openauthcert.org/docs/governance#disputes-and-appeals
+        https://docs.openauthcert.org/docs/governance#disputes-and-appeals
   - type: input
     id: badge
     attributes:

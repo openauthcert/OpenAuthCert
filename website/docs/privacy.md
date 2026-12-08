@@ -16,7 +16,7 @@ everything this website does with data.
 ([github.com/cazacubogdan](https://github.com/cazacubogdan)), who administers
 the [openauthcert GitHub organization](https://github.com/openauthcert), acts
 as the data controller for this website and the badge registry. Reach us through the
-[contact channels](/contact); for vulnerabilities, use GitHub's security advisory reporting; for other sensitive matters, request an agreed private channel without disclosing sensitive details publicly.
+[contact channels](/contact); for vulnerabilities, use GitHub's security advisory reporting; for other sensitive matters, open a [General question issue](https://github.com/openauthcert/openauthcert/issues/new?template=question.yml) asking to arrange a private channel — without including the sensitive content itself.
 
 ## The short version
 
@@ -46,7 +46,7 @@ This website hosts no contact form and transmits nothing you type. All contact �
 questions, compliance reports, applications, private security reports — happens
 **on GitHub** ([how and where](/contact)), under
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
-and terms. Issue threads are public by design; security advisory reporting is reserved for vulnerabilities. For other sensitive matters, request an agreed private channel without publishing personal information. We never ask applicants or reporters for personal email
+and terms. Issue threads are public by design; security advisory reporting is reserved for vulnerabilities. For other sensitive matters, open a General question issue asking to arrange a private channel, without publishing personal information in it. We never ask applicants or reporters for personal email
 addresses; a vendor entry may list the vendor's own published business contact, which
 the vendor chooses to make public.
 

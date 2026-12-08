@@ -6,12 +6,12 @@
 
 **Open identity. Open standards. Uncompromised trust.**
 
-[![CI](https://github.com/openauthcert/OpenAuthCert/actions/workflows/ci.yml/badge.svg)](https://github.com/openauthcert/OpenAuthCert/actions/workflows/ci.yml)
-[![Registry validation](https://github.com/openauthcert/OpenAuthCert/actions/workflows/validate-badges.yml/badge.svg)](https://github.com/openauthcert/OpenAuthCert/actions/workflows/validate-badges.yml)
-[![Compliance monitoring](https://github.com/openauthcert/OpenAuthCert/actions/workflows/probe-compliance.yml/badge.svg)](https://github.com/openauthcert/OpenAuthCert/actions/workflows/probe-compliance.yml)
-[![License](https://img.shields.io/github/license/openauthcert/OpenAuthCert)](LICENSE)
+[![CI](https://github.com/openauthcert/openauthcert/actions/workflows/ci.yml/badge.svg)](https://github.com/openauthcert/openauthcert/actions/workflows/ci.yml)
+[![Registry validation](https://github.com/openauthcert/openauthcert/actions/workflows/validate-badges.yml/badge.svg)](https://github.com/openauthcert/openauthcert/actions/workflows/validate-badges.yml)
+[![Compliance monitoring](https://github.com/openauthcert/openauthcert/actions/workflows/probe-compliance.yml/badge.svg)](https://github.com/openauthcert/openauthcert/actions/workflows/probe-compliance.yml)
+[![License](https://img.shields.io/github/license/openauthcert/openauthcert)](LICENSE)
 
-[Website](https://openauthcert.org) · [Apply for certification](https://openauthcert.org/apply) · [OACI](https://github.com/openauthcert) · [Sponsor](https://github.com/sponsors/openauthcert)
+[Website](https://openauthcert.org) · [Apply for certification](https://openauthcert.org/apply) · [OpenAuthCert on GitHub](https://github.com/openauthcert) · [Sponsor](https://github.com/sponsors/openauthcert)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 OpenAuthCert certifies that software products offer **open-identity support in their free tier**. Each certification (badge) is an Ed25519-signed JSON document in this repository's public registry, verifiable offline against the Initiative's public key — and, where the badge declares live `checks` endpoints, re-checked nightly against them.
 
-Certification describes **the product itself** (the identified edition and version, as its standard free distribution ships): a capability counts only when it is native or a bundled first-party module — never when a separately installed extension, community plugin, external authentication gateway or paid module supplies it. Each claim records its implementation model in the badge's signed `implementations` field (badges signed before 2026-12-07 pick it up at their next review); see the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary).
+Certification describes **the product itself** (the identified edition and version, as its standard free distribution ships): a capability counts only when it is native or a bundled first-party module — never when a separately installed extension, community plugin, external authentication gateway or paid module supplies it. Each foundational claim records its implementation model in the badge's signed `implementations` field (badges signed before 2026-12-07 pick it up at their next review); see the [certification boundary](https://docs.openauthcert.org/docs/spec#certification-boundary).
 
 Website: **[openauthcert.org](https://openauthcert.org)** · Code: **Apache-2.0** · Registry data: **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** (credit "OpenAuthCert — openauthcert.org")
 
@@ -109,7 +109,7 @@ The **public** key is committed at `specs/badge-spec/public.pem` and served at `
 
 Application PRs are **never merged directly** — the required `registry-gate` check keeps any PR that adds or modifies an unsigned badge red, by design. Review the application PR, then run the **`sign-badge`** workflow with just its PR number: the run captures the exact head commit, displays it with the full file list in the run summary, and the environment approval confirms precisely that content — a push in between hits the stale-review refusal. Optionally pass `head_sha` (the full 64-character SHA you reviewed — this repository uses SHA-256 object names) as strict mode: the run then refuses if the branch moved after your review. Either way it accepts only newly **added** `pending` badge files at canonical paths (never modifications of existing badges, never symlinks), flips them to `certified`, stamps the 12-month window, signs with the secret key and opens an auto-merging certification PR. The `close-application` workflow closes the application PR only **after** that certification PR merges — the "Closes #…" line in the certify PR body does not do it. The key never leaves GitHub's secret store — no local tooling needed.
 
-If a pending application was merged into `main` by mistake, run **`recover-pending`** (badge path + original application PR number): it signs the badge through the same protections. Never hand-edit the registry. The full runbook, including troubleshooting, is at [openauthcert.org/docs/operations](https://docs.openauthcert.org/docs/operations).
+If a pending application was merged into `main` by mistake, run **`recover-pending`** (badge path + original application PR number): it signs the badge through the same protections. Never hand-edit the registry. The full runbook, including troubleshooting, is at [docs.openauthcert.org/docs/operations](https://docs.openauthcert.org/docs/operations).
 
 ### Key rotation (one click, nothing goes invalid)
 

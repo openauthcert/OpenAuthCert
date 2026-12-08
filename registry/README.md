@@ -8,7 +8,7 @@ data.
 - `badge-registry/<vendor>/<application>/<version>.json` — one signed badge
   per certified release. The signed payload is the whole document minus
   `digital_signature`, canonicalized per the
-  [badge specification](https://openauthcert.org/docs/spec).
+  [badge specification](https://docs.openauthcert.org/docs/spec).
 - `vendor-registry/vendors.json` — the vendor directory: a top-level
   `version` date (maintained by tooling — applicants leave it unchanged)
   and the `vendors` array. Entry fields: `id` (matches the registry path

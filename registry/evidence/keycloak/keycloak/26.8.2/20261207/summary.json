@@ -1,9 +1,0 @@
-{
-  "slug": "keycloak/keycloak/26.8.2",
-  "vendor": "keycloak",
-  "application": "keycloak",
-  "version": "26.8.2",
-  "timestamp": "2026-12-07T18:58:20.173Z",
-  "checks": [],
-  "result": "skip"
-}

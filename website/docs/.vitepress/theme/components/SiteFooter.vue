@@ -23,26 +23,14 @@ const year = new Date().getFullYear()
         </p>
       </div>
       <div class="oac-footer__col">
-        <p class="oac-footer__title">Navigate</p>
+        <p class="oac-footer__title">Project</p>
         <ul>
           <li><a :href="withBase('/registry')">Badge registry</a></li>
           <li><a :href="withBase('/verify')">Verify a badge</a></li>
-          <li><a href="https://docs.openauthcert.org/docs/spec">Specification</a></li>
           <li><a :href="withBase('/apply')">Apply</a></li>
-          <li><a href="https://docs.openauthcert.org/">Documentation</a></li>
           <li><a :href="withBase('/about')">About</a></li>
-        </ul>
-      </div>
-      <div class="oac-footer__col">
-        <p class="oac-footer__title">Project</p>
-        <ul>
-          <li><a href="https://docs.openauthcert.org/docs/governance">Governance</a></li>
-          <li><a :href="withBase('/donate')">Support us</a></li>
-          <li><a href="https://docs.openauthcert.org/docs/trust">Trust model</a></li>
-          <li><a :href="withBase('/terms')">Terms of use</a></li>
-          <li><a href="https://docs.openauthcert.org/docs/badge-usage">Badge usage</a></li>
-          <li><a :href="withBase('/privacy')">Privacy</a></li>
           <li><a :href="withBase('/contact')">Contact</a></li>
+          <li><a :href="withBase('/donate')">Support us</a></li>
           <li><a :href="GITHUB_REPO_URL" rel="noopener">GitHub</a></li>
           <li>
             <a
@@ -51,6 +39,23 @@ const year = new Date().getFullYear()
               class="oac-footer__sponsor"
             >Sponsor <span aria-hidden="true">♥</span></a>
           </li>
+        </ul>
+      </div>
+      <div class="oac-footer__col">
+        <p class="oac-footer__title">Documentation</p>
+        <ul>
+          <li><a href="https://docs.openauthcert.org/">Documentation</a></li>
+          <li><a href="https://docs.openauthcert.org/docs/spec">Specification</a></li>
+          <li><a href="https://docs.openauthcert.org/docs/governance">Certification governance</a></li>
+          <li><a href="https://docs.openauthcert.org/docs/trust">Trust model</a></li>
+          <li><a href="https://docs.openauthcert.org/docs/badge-usage">Badge usage policy</a></li>
+        </ul>
+      </div>
+      <div class="oac-footer__col">
+        <p class="oac-footer__title">Policies</p>
+        <ul>
+          <li><a :href="withBase('/terms')">Terms</a></li>
+          <li><a :href="withBase('/privacy')">Privacy</a></li>
         </ul>
       </div>
     </div>
@@ -68,8 +73,13 @@ const year = new Date().getFullYear()
   margin: 0 auto;
   padding: 2.25rem 1.5rem 2.5rem;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 0.8fr;
   gap: 2rem;
+}
+@media (max-width: 959px) {
+  .oac-footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 @media (max-width: 719px) {
   .oac-footer__inner {

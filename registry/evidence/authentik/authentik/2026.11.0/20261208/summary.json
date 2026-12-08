@@ -1,0 +1,9 @@
+{
+  "slug": "authentik/authentik/2026.11.0",
+  "vendor": "authentik",
+  "application": "authentik",
+  "version": "2026.11.0",
+  "timestamp": "2026-12-08T18:16:51.164Z",
+  "checks": [],
+  "result": "skip"
+}

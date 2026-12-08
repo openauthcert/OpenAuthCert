@@ -48,7 +48,7 @@ implementation metadata.
 - **Identified discrepancy (process, not boundary):** the badge is
   `certified` while its own notes record "Functional verification and
   version-pinned license review pending". Under the eligibility-verdict rule
-  now in [review criteria](../../website/docs/docs/review-criteria.md), an
+  now in [review criteria](https://docs.openauthcert.org/docs/review-criteria), an
   incomplete assessment is not a positive verdict and would not reach
   issuance today.
 - **Recommended remediation:** complete the functional verification and the
@@ -143,3 +143,21 @@ issuance now mechanically requires declared claim-level implementation
 metadata and evidence. Whether the recorded verification is actually complete
 remains a human judgment — the binary eligibility-verdict rule in the review
 criteria is what closes that part of the gap.
+
+---
+
+## Addendum — maintainer decisions recorded (2026-12-08)
+
+1. **Process discrepancy ("verification pending" notes on certified badges;
+   findings 2–6 above):** the maintainer accepts the five community
+   submissions on their recorded documentary-evidence basis **until each
+   badge's renewal review**, where functional verification and
+   version-pinned license review must be completed before re-signing. No
+   revocation is indicated; no signed record is modified.
+2. **PMG LDAP scope:** decided 2026-12-07, option (a) — recorded in §5 above
+   and implemented in the badge's notes by the metadata backfill
+   (ledger action `amended`, 2026-12-07).
+3. **Metadata backfill:** completed 2026-12-07 for all six pre-boundary
+   badges (see the `amended` ledger entry); the remediation recommended in
+   this report's summary table is therefore done, except the
+   renewal-time verification items above.

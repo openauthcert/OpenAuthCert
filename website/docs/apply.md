@@ -10,7 +10,7 @@ repository, so other vendors and deployers can learn from every review.
 
 ## Choose your application route
 
-Search the [registry](/registry) and the [vendor directory](https://github.com/openauthcert/OpenAuthCert/blob/main/registry/vendor-registry/vendors.json) before choosing an ID.
+Search the [registry](/registry) and the [vendor directory](https://github.com/openauthcert/openauthcert/blob/main/registry/vendor-registry/vendors.json) before choosing an ID.
 
 | Scenario | Add vendor entry in the same PR? | `submission` | Domain challenge? |
 |---|---|---|---|

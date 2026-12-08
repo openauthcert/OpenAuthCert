@@ -77,10 +77,12 @@ const KEYHIST_PATH = "specs/badge-spec/key-history.json";
 
 // NUL-separated name-status of the PR's own changes (merge-base three-dot
 // diff); --no-renames so a rename reads as delete + add.
+const EVIDENCE_PREFIX = "registry/evidence/";
+
 const raw = git(
   "diff", "--name-status", "-z", "--no-renames",
   `${baseSha}...${headSha}`, "--",
-  "registry/badge-registry/", PUBKEY_PATH, KEYHIST_PATH,
+  "registry/badge-registry/", PUBKEY_PATH, KEYHIST_PATH, EVIDENCE_PREFIX,
 );
 const parts = raw.split("\0").filter((s) => s.length > 0);
 const changes = []; // { status, path }
@@ -88,20 +90,36 @@ for (let i = 0; i + 1 < parts.length; i += 2) {
   changes.push({ status: parts[i], path: parts[i + 1] });
 }
 
+// Probe evidence lives ONLY on the evidence-data branch; main carries none
+// by design (it happened twice — PR #5, PR #51 — and had to be cleaned up
+// both times). Any PR that ADDS or MODIFIES files there is refused outright;
+// deletions (cleanup PRs) are allowed.
+const evidenceChanges = changes.filter(
+  (c) =>
+    c.path.startsWith(EVIDENCE_PREFIX) &&
+    c.path !== `${EVIDENCE_PREFIX}.gitkeep` &&
+    c.status !== "D",
+);
 const badgeChanges = changes.filter((c) => BADGE_RE.test(c.path));
 const pubkeyChange = changes.find((c) => c.path === PUBKEY_PATH);
 const keyhistChange = changes.find((c) => c.path === KEYHIST_PATH);
 
-if (badgeChanges.length === 0 && !pubkeyChange && !keyhistChange) {
+if (badgeChanges.length === 0 && !pubkeyChange && !keyhistChange && evidenceChanges.length === 0) {
   console.log("registry gate: no registry changes — pass");
   process.exit(0);
 }
 
 let failed = false;
+
 const fail = (msg) => {
   console.error(`::error::${msg}`);
   failed = true;
 };
+
+for (const c of evidenceChanges) {
+  fail(`${c.path}: probe evidence must never land on main — it lives only on the append-only evidence-data branch. Close this PR; the probe pipeline reads evidence from that branch directly.`);
+}
+
 
 // ---- trust root -----------------------------------------------------------
 // Default: the BASE ref's public key. A PR never brings its own trust root —

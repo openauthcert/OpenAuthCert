@@ -33,6 +33,14 @@ No email addresses to leak, no third-party form processors.
 </div>
 
 <div class="contact-card">
+  <span class="contact-card__icon">⚖️</span>
+  <a class="contact-card__title" href="https://github.com/openauthcert/openauthcert/issues/new?template=dispute.yml">Dispute a decision</a>
+  <p>A certification, denial or revocation you believe is wrong. Disputes run in
+  public, against the written reasoning in the review ledger — see
+  <a href="https://docs.openauthcert.org/docs/governance#disputes-and-appeals">disputes &amp; appeals</a>.</p>
+</div>
+
+<div class="contact-card">
   <span class="contact-card__icon">🔒</span>
   <a class="contact-card__title" href="https://github.com/openauthcert/openauthcert/security/advisories/new">Security issue (private)</a>
   <p>Vulnerabilities in the tooling, the workflows or the signing setup go through

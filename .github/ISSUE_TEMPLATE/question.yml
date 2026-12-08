@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Quick answers may already exist: https://openauthcert.org/docs/faq and
-        https://openauthcert.org/docs.
+        Quick answers may already exist: https://docs.openauthcert.org/docs/faq and
+        https://docs.openauthcert.org/.
   - type: textarea
     id: question
     attributes:

@@ -50,5 +50,5 @@ credit.
 Say so explicitly in a private report. Key compromise is our worst case and
 has a prepared path: the key is rotated with the `rotate-key` workflow, every
 badge is re-signed, and the old key is published in
-[`key-history.json`](https://openauthcert.org/docs/trust) so verifiers can
+[`key-history.json`](https://docs.openauthcert.org/docs/trust) so verifiers can
 pinpoint exactly which signatures to distrust and from when.

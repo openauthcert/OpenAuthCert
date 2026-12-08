@@ -105,6 +105,7 @@ export default defineConfig({
       { text: 'About', link: '/about' },
       {
         text: 'Registry',
+        activeMatch: '^/(registry|verify|apply)',
         items: [
           { text: 'Browse the registry', link: '/registry' },
           { text: 'Verify a badge', link: '/verify' },
@@ -118,7 +119,7 @@ export default defineConfig({
         text: 'More',
         items: [
           { text: 'Support us', link: '/donate' },
-          { text: 'Terms of use', link: '/terms' },
+          { text: 'Terms', link: '/terms' },
           { text: 'Privacy', link: '/privacy' },
         ],
       },

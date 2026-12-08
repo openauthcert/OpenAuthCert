@@ -382,6 +382,6 @@ jobs:
               '
             done
             echo
-            echo "Usage terms: https://openauthcert.org/docs/badge-usage"
+            echo "Usage terms: https://docs.openauthcert.org/docs/badge-usage"
           } > "$RUNNER_TEMP/approve-comment.md"
           gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/approve-comment.md"

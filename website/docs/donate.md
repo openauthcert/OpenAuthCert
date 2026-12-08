@@ -30,6 +30,8 @@ this project lives, so this site still collects nothing itself (see
 
 [Sponsor on GitHub](https://github.com/sponsors/openauthcert)
 
+Sponsors who opt into recognition are listed on the [sponsors page](/sponsors).
+
 ::: tip Transparency
 Income and spending are summarized in a `FINANCES.md` in the repository, next
 to the rest of the project's public record, starting with the first donation

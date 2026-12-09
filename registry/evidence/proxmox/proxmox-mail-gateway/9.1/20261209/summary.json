@@ -1,0 +1,9 @@
+{
+  "slug": "proxmox/proxmox-mail-gateway/9.1",
+  "vendor": "proxmox",
+  "application": "proxmox-mail-gateway",
+  "version": "9.1",
+  "timestamp": "2026-12-09T20:22:41.489Z",
+  "checks": [],
+  "result": "skip"
+}

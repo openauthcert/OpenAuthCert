@@ -2,46 +2,46 @@
   "acme-cloud/cloud-sso/1.0.0": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.164Z"
+    "lastChecked": "2026-12-09T20:22:41.488Z"
   },
   "authentik/authentik/2026.11.0": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.164Z"
+    "lastChecked": "2026-12-09T20:22:41.488Z"
   },
   "gitea/gitea/28.4.0": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.164Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   },
   "keycloak/keycloak/26.8.2": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.164Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   },
   "nextcloud/nextcloud/35.0.3": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.165Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   },
   "proxmox/proxmox-backup-server/4.2": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.165Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   },
   "proxmox/proxmox-datacenter-manager/1.2": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.165Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   },
   "proxmox/proxmox-mail-gateway/9.1": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.165Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   },
   "proxmox/proxmox-ve/9.3": {
     "consecutiveFailures": 0,
     "lastResult": "skip",
-    "lastChecked": "2026-12-08T18:16:51.165Z"
+    "lastChecked": "2026-12-09T20:22:41.489Z"
   }
 }

@@ -5,7 +5,7 @@ packages:
 # A single declared version per shared dependency: the structural fix for the
 # importer/snapshot drift that corrupted the v1 lockfile.
 catalog:
-  typescript: ^6.0.3
+  typescript: ^7.0.2
   vitest: ^5.0.5
   '@vitest/coverage-v8': ^5.0.5
   '@types/node': ^22.10.0

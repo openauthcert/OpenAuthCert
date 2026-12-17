@@ -1,0 +1,9 @@
+{
+  "slug": "proxmox/proxmox-datacenter-manager/1.2",
+  "vendor": "proxmox",
+  "application": "proxmox-datacenter-manager",
+  "version": "1.2",
+  "timestamp": "2026-12-17T12:56:06.153Z",
+  "checks": [],
+  "result": "skip"
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "proxmox/proxmox-backup-server/4.2",
+  "vendor": "proxmox",
+  "application": "proxmox-backup-server",
+  "version": "4.2",
+  "timestamp": "2026-12-17T12:56:06.153Z",
+  "checks": [],
+  "result": "skip"
+}

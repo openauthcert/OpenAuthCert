@@ -1,0 +1,9 @@
+{
+  "slug": "nextcloud/nextcloud/35.0.3",
+  "vendor": "nextcloud",
+  "application": "nextcloud",
+  "version": "35.0.3",
+  "timestamp": "2026-12-22T13:39:50.407Z",
+  "checks": [],
+  "result": "skip"
+}

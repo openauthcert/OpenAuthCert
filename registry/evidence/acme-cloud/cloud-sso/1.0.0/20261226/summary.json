@@ -1,0 +1,9 @@
+{
+  "slug": "acme-cloud/cloud-sso/1.0.0",
+  "vendor": "acme-cloud",
+  "application": "cloud-sso",
+  "version": "1.0.0",
+  "timestamp": "2026-12-26T13:09:29.814Z",
+  "checks": [],
+  "result": "skip"
+}

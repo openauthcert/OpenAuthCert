@@ -9,10 +9,10 @@ catalog:
   vitest: ^5.0.5
   '@vitest/coverage-v8': ^5.0.5
   '@types/node': ^26.6.12
-  vue: ^3.5.40
+  vue: ^3.5.48
   # vitest 5 needs vite >=6; vitepress pins vite 5. The engine packages carry
   # their own vite so the two coexist (pnpm isolates per-package peers).
-  vite: ^8.4.4
+  vite: ^8.4.6
 
 # Security floors for vitepress's own transitive toolchain (dev-server-only
 # advisories: GHSA-587h-7wmj-h5pm and friends). vitepress pins vite 6.4.x;

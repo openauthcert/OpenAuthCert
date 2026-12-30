@@ -1,0 +1,9 @@
+{
+  "slug": "gitea/gitea/28.4.0",
+  "vendor": "gitea",
+  "application": "gitea",
+  "version": "28.4.0",
+  "timestamp": "2026-12-30T14:04:03.559Z",
+  "checks": [],
+  "result": "skip"
+}

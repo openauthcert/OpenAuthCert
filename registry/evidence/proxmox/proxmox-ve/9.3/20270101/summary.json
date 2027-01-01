@@ -1,0 +1,9 @@
+{
+  "slug": "proxmox/proxmox-ve/9.3",
+  "vendor": "proxmox",
+  "application": "proxmox-ve",
+  "version": "9.3",
+  "timestamp": "2027-01-01T15:07:12.204Z",
+  "checks": [],
+  "result": "skip"
+}
